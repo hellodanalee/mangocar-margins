@@ -48,7 +48,6 @@
     state.bmLocal.add.forEach((k) => s.add(k));
     state.bmLocal.remove.forEach((k) => s.delete(k));
     state.bookmarks = s;
-    setText('bm-local', String(state.bmLocal.add.length + state.bmLocal.remove.length));
   }
 
   function toggleBookmark(key) {
@@ -61,14 +60,6 @@
     store.set('mc-bookmark-changes', state.bmLocal);
     refreshBookmarks();
     renderRows();
-  }
-
-  async function copyText(text, msgId, okText, failText) {
-    let ok = true;
-    try { await navigator.clipboard.writeText(text); } catch (e) { ok = false; }
-    const msg = $(msgId);
-    msg.hidden = false;
-    msg.textContent = ok ? okText : failText;
   }
 
   function load(d, excluded, bookmarks) {
@@ -276,27 +267,6 @@
       state.bmOnly = e.target.checked;
       $('f-make').disabled = $('f-band').disabled = state.bmOnly;
       renderRows();
-    });
-    $('ex-copy').addEventListener('click', () => {
-      const codes = [...excludedSet()].sort();
-      const text = JSON.stringify({ note: 'Mangocar listing codes whose mobile.de comparison does not match (different trim). These cars are left out of every figure.', codes }, null, 2) + '\n';
-      copyText(text, 'ex-msg', 'Copied. Paste it over the contents of data/excluded.json.', 'Copy did not work in this browser. The list: ' + codes.join(', '));
-    });
-    $('bm-copy').addEventListener('click', () => {
-      const keys = [...state.bookmarks].sort();
-      const text = JSON.stringify({ note: 'Bookmarked model rows (model · first-registration year · fuel), shown with a filled star for every visitor.', keys }, null, 2) + '\n';
-      copyText(text, 'bm-msg', 'Copied. Paste it over the contents of data/bookmarks.json.', 'Copy did not work in this browser.');
-    });
-    $('bm-reset').addEventListener('click', () => {
-      state.bmLocal = { add: [], remove: [] };
-      store.set('mc-bookmark-changes', state.bmLocal);
-      refreshBookmarks();
-      renderRows();
-    });
-    $('ex-reset').addEventListener('click', () => {
-      state.local = { add: [], remove: [] };
-      store.set('mc-excluded-changes', state.local);
-      recompute();
     });
   }
 
