@@ -174,7 +174,7 @@
     td.appendChild(deBox);
     const note = document.createElement('p');
     note.className = 'muted';
-    note.textContent = 'Each Korean car below was priced against about ' + r.comps + ' mobile.de listings. The data keeps up to 3 links per car, so these may not be all of them.';
+    note.textContent = 'About ' + r.comps + ' listings per car · up to 3 links per car kept';
     td.appendChild(note);
     const h2 = document.createElement('div');
     h2.className = 'subhead';

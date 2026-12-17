@@ -1,7 +1,4 @@
 {
   "note": "Mangocar listing codes whose mobile.de comparison does not match (different trim). These cars are left out of every figure.",
-  "codes": [
-    "MGC_261016_10000432",
-    "MGC_261027_10000269"
-  ]
+  "codes": []
 }

@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korea → Germany used car import: B2B margins against German net prices</title>
+<title>Korea → Germany Car Margins</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <main class="kd">
   <header id="intro">
-    <p class="muted">Import from Korea · Mangocar stock vs mobile.de · data as of <span id="data-date">—</span></p>
-    <h1>Korea → Germany used car import: B2B margins against German net prices</h1>
-    <p class="lede">Imported B2B under fiscal clearance (no import VAT) and compared with the German price net of 19% VAT, <b id="t-pos">—</b> of the <span id="t-cars">—</span> cars (<span id="t-share">—</span>) cost less than in Germany. On those cars the median margin is <b id="t-median" class="good">—</b> per car.</p>
-  </header>
+    <p class="muted" style="text-align: right;">Recent Update : <span id="data-date">—</span></p>
+    <h1>Korea → Germany Car Margins</h1>
+    <ul class="bullets">
+      <li><b id="t-pos">—</b> of <span id="t-cars">—</span> cars (<span id="t-share">—</span>) are cheaper than in Germany</li>
+    </ul>  </header>
 
   <section class="tiles" id="kpis">
     <div class="card">
@@ -23,16 +24,17 @@
     <div class="card">
       <div class="muted">Median margin of these cars</div>
       <div class="big good" id="k-median">—</div>
+      <div class="was">per car</div>
     </div>
     <div class="card">
       <div class="muted">Best quarter of these cars earn at least</div>
       <div class="big good" id="k-q75">—</div>
+      <div class="was">per car</div>
     </div>
   </section>
 
   <section class="card" id="method-cost">
-    <h2>How the total cost is calculated</h2>
-    <p class="muted">B2B import under fiscal clearance, so no import VAT is paid. "Margin" is the German net price (median of similar mobile.de listings, divided by 1.19 to remove VAT) minus the total cost.</p>
+    <h2>How the cost is calculated</h2>
     <dl class="formula">
       <dt>Car price</dt><dd>Korean price in USD × <span id="c-fx">—</span> EUR per USD</dd>
       <dt>Sea freight (RoRo)</dt><dd id="c-ship">—</dd>
@@ -43,10 +45,7 @@
   </section>
 
   <section class="card" id="models">
-    <h2>Top 100 models by median margin</h2>
-    <p class="muted">One row per model, first-registration year and fuel, with at least 3 cars in the Mangocar stock. The price filter uses each row's median German net price. "Cars on Mangocar" is how many Korean cars are in the row; "Cars on mobile.de" is the median number of German listings each car was compared with, and fewer than 6 is a thin comparison. Press ☆ to bookmark a row and tick "Bookmarked only" to see just those. Press "Show cars" to see the mobile.de listings the group was compared with, then each Korean car with its Mangocar listing. Links are from the data date, so some cars may be sold.</p>
-    <p class="muted">Bookmarks saved in the repository (<code>data/bookmarks.json</code>) show for every visitor. Bookmarks you add or remove here are kept in this browser; to share them, press "Copy bookmarks for GitHub" and paste the list into that file.</p>
-    <p class="muted">If the trims don't match, press "Not comparable": that car is left out of every figure in this browser. To leave it out for everyone, press "Copy list for GitHub" and paste the list into <code>data/excluded.json</code> in the repository.</p>
+    <h2>Top 100 models</h2>
     <div class="filter">
       <label for="f-make">Manufacturer</label>
       <select id="f-make" aria-label="Manufacturer"><option value="">All manufacturers</option></select>
@@ -77,7 +76,6 @@
     </div>
     <div class="filter muted">
       <span>Showing <span id="row-count">—</span></span>
-      <span>· <span id="ex-count">0</span> cars marked not comparable (<span id="ex-local">0</span> changed in this browser)</span>
       <button type="button" class="btn" id="ex-copy">Copy list for GitHub</button>
       <button type="button" class="btn" id="ex-reset">Reset my changes</button>
       <span id="ex-msg" class="good" hidden>Copied. Paste it over the contents of data/excluded.json.</span>
@@ -90,10 +88,10 @@
           <th>Year</th>
           <th class="l">Fuel</th>
           <th>Total cost</th>
-          <th>German net price</th>
+          <th>Net Price</th>
           <th>Margin</th>
-          <th>Cars on Mangocar</th>
-          <th>Cars on mobile.de</th>
+          <th>Mango stock</th>
+          <th>mobile.de stock</th>
           <th class="l">Listings</th>
         </tr></thead>
         <tbody id="rows"><tr><td colspan="10" class="l">Loading…</td></tr></tbody>
