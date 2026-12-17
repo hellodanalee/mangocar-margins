@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korea → Germany Car Margins</title>
+<title>S.Korea → Germany Car Margins</title>
 <link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <main class="kd">
   <header id="intro">
     <p class="muted" style="text-align: right;">Recent Update : <span id="data-date">—</span></p>
-    <h1>Korea → Germany Car Margins</h1>
+    <h1>S.Korea → Germany Car Margins</h1>
     <ul class="bullets">
-      <li><b id="t-pos">—</b> of <span id="t-cars">—</span> cars (<span id="t-share">—</span>) are cheaper than in Germany</li>
+      <li><b id="t-pos">—</b> of <span id="t-cars">—</span> cars (<span id="t-share">—</span>) are cheaper in S.Korea</li>
     </ul>  </header>
 
   <section class="tiles" id="kpis">
     <div class="card">
-      <div class="muted">Cars cheaper than in Germany</div>
+      <div class="muted">Cars cheaper in S.Korea</div>
       <div class="big" id="k-pos">—</div>
       <div class="was"><span id="k-share">—</span> of <span id="k-cars">—</span> cars compared</div>
     </div>
@@ -36,11 +36,11 @@
   <section class="card" id="method-cost">
     <h2>How the cost is calculated</h2>
     <dl class="formula">
-      <dt>Car price</dt><dd>Korean price in USD × <span id="c-fx">—</span> EUR per USD</dd>
+      <dt>Car price</dt><dd>= Mango price in USD × <span id="c-fx">—</span> EUR per USD</dd>
       <dt>Sea freight (RoRo)</dt><dd id="c-ship">—</dd>
-      <dt>Customs duty</dt><dd><span id="c-duty">—</span> of (car + freight)</dd>
+      <dt>Customs duty</dt><dd>= <span id="c-duty">—</span> of (car + freight)</dd>
       <dt>Transport + TÜV</dt><dd id="c-trans">—</dd>
-      <dt class="hl">German net price</dt><dd class="hl">mobile.de price ÷ 1.19 (19% VAT)</dd>
+      <dt class="hl">German net price</dt><dd class="hl">= mobile.de price ÷ 1.19 (19% VAT)</dd>
     </dl>
   </section>
 
@@ -91,15 +91,14 @@
   </section>
 
   <details id="notes" class="card">
-    <summary>Method &amp; caveats</summary>
+    <summary>Read Me</summary>
     <ul>
-      <li>Data: hyunwook-in.github.io/mangocar-germany, copied weekly</li>
-      <li>German price: median mobile.de asking price, same model · year · fuel, mileage ±30%, at least 4 listings</li>
-      <li>Trim and options are not matched</li>
-      <li>B2B: no import VAT; German price net (÷ 1.19)</li>
-      <li>Duty 10% for all cars (Korean-made cars may get 0% under the EU–Korea FTA)</li>
-      <li>Not included: registration, cleanup, financing, single-vehicle approval</li>
-      <li>Asking prices, not sale prices</li>
+      <li>- Data: hyunwook-in.github.io/mangocar-germany, copied weekly</li>
+      <li>- German price: median mobile.de asking price, same model · year · fuel, mileage ±30%, at least 4 listings</li>
+      <li>- Trim and options are not matched</li>
+      <li>- B2B: no import VAT; German price net (÷ 1.19)</li>
+      <li>- Duty 10% for all cars (Korean-made cars may get 0% under the EU–Korea FTA)</li>
+      <li>- Not included: registration, cleanup, financing</li>
     </ul>
   </details>
 </main>
