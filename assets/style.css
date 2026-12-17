@@ -41,6 +41,10 @@ table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-nu
 th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 th { color: var(--muted); font-weight: 600; }
 th.l, td.l { text-align: left; }
+td.c { text-align: center; }
+td.r { text-align: right; }
+#models > .tablewrap > table > thead th { text-align: center; }
+#models > .tablewrap > table > thead th.r { text-align: right; }
 .star { font: inherit; font-size: 17px; line-height: 1; background: none; border: 0; padding: 2px 4px; cursor: pointer; color: var(--muted); }
 .star[aria-pressed="true"] { color: var(--warn); }
 tr.grp > td { background: var(--bg); }
