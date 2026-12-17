@@ -21,7 +21,7 @@
     repoBookmarks: new Set(),
     bmLocal: store.get('mc-bookmark-changes', { add: store.get('mc-bookmarks', []), remove: [] }),
     bookmarks: new Set(),
-    make: '', band: null, bmOnly: false, open: new Set(), models: []
+    make: '', band: null, bmOnly: false, open: new Set(), openGroups: new Set(), models: []
   };
 
   const groupKey = (c) => c.make + ' ' + c.model + ' · ' + c.year + ' · ' + c.fuel;
@@ -214,7 +214,7 @@
     const matching = state.bmOnly ? state.models.filter((r) => state.bookmarks.has(r.key)) : state.models.filter(inFilters);
     const list = state.bmOnly ? matching : matching.slice(0, TOP);
     setText('row-count', state.bmOnly
-      ? list.length + ' bookmarked model groups'
+      ? new Set(list.map((r) => r.name)).size + ' bookmarked models · ' + list.length + ' rows'
       : list.length.toLocaleString('en') + ' of ' + matching.length.toLocaleString('en') + ' model groups');
     if (!list.length) {
       const tr = document.createElement('tr');
@@ -223,8 +223,9 @@
       tb.appendChild(tr);
       return;
     }
-    list.forEach((r) => {
+    const modelRow = (r, child) => {
       const tr = document.createElement('tr');
+      if (child) tr.className = 'child';
       const sc = cell(tr, '', 'l');
       const on = state.bookmarks.has(r.key);
       const star = document.createElement('button');
@@ -252,6 +253,40 @@
       bc.appendChild(btn);
       tb.appendChild(tr);
       if (isOpen) tb.appendChild(subRow(r));
+    };
+    if (!state.bmOnly) { list.forEach((r) => modelRow(r, false)); return; }
+    d3.group(list, (r) => r.name).forEach((rows, name) => {
+      const tr = document.createElement('tr');
+      tr.className = 'grp';
+      const isOpen = state.openGroups.has(name);
+      const toggle = () => { if (state.openGroups.has(name)) state.openGroups.delete(name); else state.openGroups.add(name); renderRows(); };
+      const cc = cell(tr, '', 'l');
+      const chev = document.createElement('button');
+      chev.type = 'button'; chev.className = 'chev';
+      chev.textContent = isOpen ? '▾' : '▸';
+      chev.setAttribute('aria-label', (isOpen ? 'Hide ' : 'Show ') + name);
+      chev.setAttribute('aria-expanded', String(isOpen));
+      chev.onclick = toggle;
+      cc.appendChild(chev);
+      cell(tr, name, 'l grpname');
+      const years = [...new Set(rows.map((r) => r.year))].sort();
+      cell(tr, years.length > 1 ? years[0] + '–' + years[years.length - 1] : String(years[0]));
+      cell(tr, [...new Set(rows.map((r) => r.fuel))].join(', '), 'l');
+      cell(tr, '');
+      cell(tr, '');
+      const best = d3.max(rows, (r) => r.margin);
+      cell(tr, 'max ' + fmtMargin(best), best > 0 ? 'good' : 'bad');
+      cell(tr, String(d3.sum(rows, (r) => r.cars)));
+      cell(tr, '');
+      const bc = cell(tr, '', 'l');
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn';
+      btn.textContent = (isOpen ? 'Hide list' : 'Show list') + ' (' + rows.length + ')';
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.onclick = toggle;
+      bc.appendChild(btn);
+      tb.appendChild(tr);
+      if (isOpen) rows.forEach((r) => modelRow(r, true));
     });
   }
 
