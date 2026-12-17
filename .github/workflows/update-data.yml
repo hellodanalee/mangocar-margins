@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -29,6 +30,7 @@ jobs:
           cp /tmp/data.json data/data.json
 
       - name: Commit if the data changed
+        id: commit
         run: |
           if git diff --quiet -- data/data.json; then
             echo "No new data."
@@ -40,3 +42,11 @@ jobs:
           git add data/data.json
           git commit -m "Update data to $DATE"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made by this workflow does not start other workflows, so start the Pages deploy here.
+      - name: Redeploy the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/jekyll-gh-pages.yml/dispatches" -f ref=main
