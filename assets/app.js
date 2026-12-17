@@ -214,7 +214,7 @@
     const matching = state.bmOnly ? state.models.filter((r) => state.bookmarks.has(r.key)) : state.models.filter(inFilters);
     const list = state.bmOnly ? matching : matching.slice(0, TOP);
     setText('row-count', state.bmOnly
-      ? new Set(list.map((r) => r.name)).size + ' bookmarked models · ' + list.length + ' rows'
+      ? ((nm) => nm + (nm === 1 ? ' bookmarked model · ' : ' bookmarked models · '))(new Set(list.map((r) => r.name)).size) + list.length + (list.length === 1 ? ' row' : ' rows')
       : list.length.toLocaleString('en') + ' of ' + matching.length.toLocaleString('en') + ' model groups');
     if (!list.length) {
       const tr = document.createElement('tr');
