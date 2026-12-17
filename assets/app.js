@@ -277,7 +277,8 @@
       const best = d3.max(rows, (r) => r.margin);
       cell(tr, 'max ' + fmtMargin(best), best > 0 ? 'good' : 'bad');
       cell(tr, String(d3.sum(rows, (r) => r.cars)), 'c');
-      cell(tr, '');
+      const cLo = d3.min(rows, (r) => r.comps), cHi = d3.max(rows, (r) => r.comps);
+      cell(tr, cLo === cHi ? String(cLo) : cLo + '–' + cHi, cLo < 6 ? 'bad c' : 'c');
       const bc = cell(tr, '', 'l');
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'btn';
