@@ -9,6 +9,7 @@ A static page that compares Mangocar's Korean stock with mobile.de prices, for a
 
 - `index.html`, `assets/` – the page.
 - `data/data.json` – the comparison data, copied from https://hyunwook-in.github.io/mangocar-germany/.
+- `data/bookmarks.json` – bookmarked model rows, shown for every visitor. Edit this file to change them.
 - `data/excluded.json` – Mangocar listing codes left out because the trim does not match. Edit this file to change the list for everyone.
 - `.github/workflows/update-data.yml` – copies the latest data once a week. Run it by hand under **Actions → Update data weekly → Run workflow**.
 

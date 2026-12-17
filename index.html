@@ -44,7 +44,8 @@
 
   <section class="card" id="models">
     <h2>Top 100 models by median margin</h2>
-    <p class="muted">One row per model, first-registration year and fuel, with at least 3 cars in the Mangocar stock. The price filter uses each row's median German net price. "Cars on Mangocar" is how many Korean cars are in the row; "Cars on mobile.de" is the median number of German listings each car was compared with, and fewer than 6 is a thin comparison. Press ☆ to bookmark a row and tick "Bookmarked only" to see just those; bookmarks are kept in this browser. Press "Show cars" to see the mobile.de listings the group was compared with, then each Korean car with its Mangocar listing. Links are from the data date, so some cars may be sold.</p>
+    <p class="muted">One row per model, first-registration year and fuel, with at least 3 cars in the Mangocar stock. The price filter uses each row's median German net price. "Cars on Mangocar" is how many Korean cars are in the row; "Cars on mobile.de" is the median number of German listings each car was compared with, and fewer than 6 is a thin comparison. Press ☆ to bookmark a row and tick "Bookmarked only" to see just those. Press "Show cars" to see the mobile.de listings the group was compared with, then each Korean car with its Mangocar listing. Links are from the data date, so some cars may be sold.</p>
+    <p class="muted">Bookmarks saved in the repository (<code>data/bookmarks.json</code>) show for every visitor. Bookmarks you add or remove here are kept in this browser; to share them, press "Copy bookmarks for GitHub" and paste the list into that file.</p>
     <p class="muted">If the trims don't match, press "Not comparable": that car is left out of every figure in this browser. To leave it out for everyone, press "Copy list for GitHub" and paste the list into <code>data/excluded.json</code> in the repository.</p>
     <div class="filter">
       <label for="f-make">Manufacturer</label>
@@ -67,6 +68,12 @@
         <option value="100000-">Over €100,000</option>
       </select>
       <label class="check"><input type="checkbox" id="f-bm"> Bookmarked only (<span id="bm-count">0</span>)</label>
+    </div>
+    <div class="filter muted">
+      <span><span id="bm-local">0</span> bookmarks changed in this browser</span>
+      <button type="button" class="btn" id="bm-copy">Copy bookmarks for GitHub</button>
+      <button type="button" class="btn" id="bm-reset">Reset my bookmark changes</button>
+      <span id="bm-msg" class="good" hidden></span>
     </div>
     <div class="filter muted">
       <span>Showing <span id="row-count">—</span></span>

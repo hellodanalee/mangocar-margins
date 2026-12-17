@@ -18,7 +18,9 @@
   const state = {
     C: null, cars: [], repoExcluded: new Set(),
     local: store.get('mc-excluded-changes', { add: [], remove: [] }),
-    bookmarks: new Set(store.get('mc-bookmarks', [])),
+    repoBookmarks: new Set(),
+    bmLocal: store.get('mc-bookmark-changes', { add: store.get('mc-bookmarks', []), remove: [] }),
+    bookmarks: new Set(),
     make: '', band: null, bmOnly: false, open: new Set(), models: []
   };
 
@@ -41,13 +43,37 @@
     recompute();
   }
 
+  function refreshBookmarks() {
+    const s = new Set(state.repoBookmarks);
+    state.bmLocal.add.forEach((k) => s.add(k));
+    state.bmLocal.remove.forEach((k) => s.delete(k));
+    state.bookmarks = s;
+    setText('bm-local', String(state.bmLocal.add.length + state.bmLocal.remove.length));
+  }
+
   function toggleBookmark(key) {
-    if (state.bookmarks.has(key)) state.bookmarks.delete(key); else state.bookmarks.add(key);
-    store.set('mc-bookmarks', [...state.bookmarks]);
+    const on = !state.bookmarks.has(key);
+    const add = new Set(state.bmLocal.add), remove = new Set(state.bmLocal.remove);
+    add.delete(key); remove.delete(key);
+    if (on && !state.repoBookmarks.has(key)) add.add(key);
+    if (!on && state.repoBookmarks.has(key)) remove.add(key);
+    state.bmLocal = { add: [...add], remove: [...remove] };
+    store.set('mc-bookmark-changes', state.bmLocal);
+    refreshBookmarks();
     renderRows();
   }
 
-  function load(d, excluded) {
+  async function copyText(text, msgId, okText, failText) {
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch (e) { ok = false; }
+    const msg = $(msgId);
+    msg.hidden = false;
+    msg.textContent = ok ? okText : failText;
+  }
+
+  function load(d, excluded, bookmarks) {
+    state.repoBookmarks = new Set((bookmarks && bookmarks.keys) || []);
+    refreshBookmarks();
     const c = d.cost || {};
     state.C = { usdEur: c.usdEur ?? 0.92, ship: c.ship ?? 2100, duty: c.duty ?? 0.1, trans: c.trans ?? 1500 };
     state.date = d.date;
@@ -251,14 +277,21 @@
       $('f-make').disabled = $('f-band').disabled = state.bmOnly;
       renderRows();
     });
-    $('ex-copy').addEventListener('click', async () => {
+    $('ex-copy').addEventListener('click', () => {
       const codes = [...excludedSet()].sort();
       const text = JSON.stringify({ note: 'Mangocar listing codes whose mobile.de comparison does not match (different trim). These cars are left out of every figure.', codes }, null, 2) + '\n';
-      let ok = true;
-      try { await navigator.clipboard.writeText(text); } catch (e) { ok = false; }
-      const msg = $('ex-msg');
-      msg.hidden = false;
-      msg.textContent = ok ? 'Copied. Paste it over the contents of data/excluded.json.' : 'Copy did not work in this browser. The list: ' + codes.join(', ');
+      copyText(text, 'ex-msg', 'Copied. Paste it over the contents of data/excluded.json.', 'Copy did not work in this browser. The list: ' + codes.join(', '));
+    });
+    $('bm-copy').addEventListener('click', () => {
+      const keys = [...state.bookmarks].sort();
+      const text = JSON.stringify({ note: 'Bookmarked model rows (model · first-registration year · fuel), shown with a filled star for every visitor.', keys }, null, 2) + '\n';
+      copyText(text, 'bm-msg', 'Copied. Paste it over the contents of data/bookmarks.json.', 'Copy did not work in this browser.');
+    });
+    $('bm-reset').addEventListener('click', () => {
+      state.bmLocal = { add: [], remove: [] };
+      store.set('mc-bookmark-changes', state.bmLocal);
+      refreshBookmarks();
+      renderRows();
     });
     $('ex-reset').addEventListener('click', () => {
       state.local = { add: [], remove: [] };
@@ -270,11 +303,12 @@
   async function start() {
     wire();
     try {
-      const [d, ex] = await Promise.all([
+      const [d, ex, bm] = await Promise.all([
         fetch('data/data.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-        fetch('data/excluded.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { codes: [] })).catch(() => ({ codes: [] }))
+        fetch('data/excluded.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { codes: [] })).catch(() => ({ codes: [] })),
+        fetch('data/bookmarks.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { keys: [] })).catch(() => ({ keys: [] }))
       ]);
-      load(d, ex);
+      load(d, ex, bm);
       setText('data-date', /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? d3.utcFormat('%-d %b %Y')(new Date(d.date + 'T00:00:00Z')) : String(d.date));
       setText('c-fx', String(state.C.usdEur));
       setText('c-ship', '€' + eur(state.C.ship));
