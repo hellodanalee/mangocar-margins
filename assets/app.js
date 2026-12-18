@@ -89,7 +89,7 @@
     const ex = excludedSet();
     state.cars.forEach((c) => { c.excluded = ex.has(c.code); });
     const kept = state.cars.filter((c) => !c.excluded);
-    const pos = kept.filter((c) => c.margin > 0);
+    const pos = kept.filter((c) => c.margin >= 2000);
     const medPos = d3.median(pos, (c) => c.margin);
     const q75 = d3.quantile(pos.map((c) => c.margin).sort(d3.ascending), 0.75);
     setText('t-pos', d3.format(',')(pos.length));
