@@ -272,12 +272,15 @@
       const years = [...new Set(rows.map((r) => r.year))].sort();
       cell(tr, years.length > 1 ? years[0] + '–' + years[years.length - 1] : String(years[0]), 'c');
       cell(tr, [...new Set(rows.map((r) => r.fuel))].join(', '), 'c');
-      cell(tr, '');
-      cell(tr, '');
+      const gCars = rows.flatMap((r) => state.byKey.get(r.key) || []).filter((c) => !c.excluded);
+      const medFinal = gCars.length ? d3.median(gCars, (c) => c.final) : d3.median(rows, (r) => r.final);
+      const medNet = gCars.length ? d3.median(gCars, (c) => c.de_net) : d3.median(rows, (r) => r.de_net);
+      cell(tr, 'median €' + eur(Math.round(medFinal)));
+      cell(tr, 'median €' + eur(Math.round(medNet)));
       const best = d3.max(rows, (r) => r.margin);
       cell(tr, 'max ' + fmtMargin(best), best > 0 ? 'good' : 'bad');
       cell(tr, String(d3.sum(rows, (r) => r.cars)), 'c');
-      const cLo = d3.min(rows, (r) => r.comps), cHi = d3.max(rows, (r) => r.comps);
+      const cLo = Math.round(d3.min(rows, (r) => r.comps)), cHi = Math.round(d3.max(rows, (r) => r.comps));
       cell(tr, cLo === cHi ? String(cLo) : cLo + '–' + cHi, cLo < 6 ? 'bad c' : 'c');
       const bc = cell(tr, '', 'l');
       const btn = document.createElement('button');
