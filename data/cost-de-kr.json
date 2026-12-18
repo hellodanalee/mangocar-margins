@@ -2,10 +2,25 @@
   "note": "Germany → S.Korea cost assumptions (EUR, shares as decimals). Edit to change the figures on de-kr.html for everyone. Sea freight defaults to the value in data.json when 'ship' is left out.",
   "deTrans": 800,
   "dutyDefault": 0.08,
-  "dutyFreeMakes": ["Audi", "BMW", "Cadillac", "Ford", "Jaguar", "Jeep", "Land Rover", "MINI", "Maserati", "Mercedes-Benz", "Peugeot", "Porsche", "Tesla", "Volkswagen", "Volvo"],
+  "dutyFreeMakes": [
+    "Audi",
+    "BMW",
+    "Cadillac",
+    "Ford",
+    "Jaguar",
+    "Jeep",
+    "Land Rover",
+    "MINI",
+    "Maserati",
+    "Mercedes-Benz",
+    "Peugeot",
+    "Porsche",
+    "Tesla",
+    "Volkswagen",
+    "Volvo"
+  ],
   "consumptionTax": 0.05,
   "educationTax": 0.3,
   "krPort": 700,
-  "cert": 3000,
   "vatKr": 0.1
 }

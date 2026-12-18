@@ -72,7 +72,7 @@
     return {
       usdEur: c.usdEur ?? 0.92, vat: k.vatKr ?? 0.1, deTrans: k.deTrans ?? 800, ship: k.ship ?? c.ship ?? 2100,
       dutyDefault: k.dutyDefault ?? 0.08, dutyFree: new Set(k.dutyFreeMakes || []),
-      sct: k.consumptionTax ?? 0.05, edu: k.educationTax ?? 0.3, krPort: k.krPort ?? 700, cert: k.cert ?? 3000
+      sct: k.consumptionTax ?? 0.05, edu: k.educationTax ?? 0.3, krPort: k.krPort ?? 700, cert: k.cert ?? 0
     };
   }
 
@@ -362,7 +362,6 @@
         setText('c-sct', d3.format('.1~%')(C.sct));
         setText('c-edu', pct(C.edu));
         setText('c-krport', '€' + eur(C.krPort));
-        setText('c-cert', '€' + eur(C.cert));
         setText('c-vat', d3.format('.2f')(1 + C.vat));
       } else {
         setText('c-duty', pct(C.duty));
