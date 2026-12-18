@@ -1,6 +1,10 @@
 (() => {
   'use strict';
   const VAT = 0.19;
+  // 'kr-de': buy in S.Korea, sell in Germany. 'de-kr': buy in Germany, sell in S.Korea.
+  const DIR = document.body.dataset.dir === 'de-kr' ? 'de-kr' : 'kr-de';
+  const BM_STORE = DIR === 'de-kr' ? 'mc-dekr-bookmark-changes' : 'mc-bookmark-changes';
+  const BM_FILE = DIR === 'de-kr' ? 'data/bookmarks-de-kr.json' : 'data/bookmarks.json';
   const TOP = 100;
   const eur = d3.format(',.0f');
   const pct = d3.format('.0%');
@@ -19,7 +23,7 @@
     C: null, cars: [], repoExcluded: new Set(),
     local: store.get('mc-excluded-changes', { add: [], remove: [] }),
     repoBookmarks: new Set(),
-    bmLocal: store.get('mc-bookmark-changes', { add: store.get('mc-bookmarks', []), remove: [] }),
+    bmLocal: store.get(BM_STORE, { add: DIR === 'kr-de' ? store.get('mc-bookmarks', []) : [], remove: [] }),
     bookmarks: new Set(),
     make: '', band: null, bmOnly: false, open: new Set(), openGroups: new Set(), models: []
   };
@@ -57,28 +61,49 @@
     if (on && !state.repoBookmarks.has(key)) add.add(key);
     if (!on && state.repoBookmarks.has(key)) remove.add(key);
     state.bmLocal = { add: [...add], remove: [...remove] };
-    store.set('mc-bookmark-changes', state.bmLocal);
+    store.set(BM_STORE, state.bmLocal);
     refreshBookmarks();
     renderRows();
   }
 
-  function load(d, excluded, bookmarks) {
+  // Germany → S.Korea costs. Defaults here; data/cost-de-kr.json overrides them.
+  function krCosts(d, cfg) {
+    const c = d.cost || {}, k = cfg || {};
+    return {
+      usdEur: c.usdEur ?? 0.92, vat: k.vatKr ?? 0.1, deTrans: k.deTrans ?? 800, ship: k.ship ?? c.ship ?? 2100,
+      dutyDefault: k.dutyDefault ?? 0.08, dutyFree: new Set(k.dutyFreeMakes || []),
+      sct: k.consumptionTax ?? 0.05, edu: k.educationTax ?? 0.3, krPort: k.krPort ?? 700, cert: k.cert ?? 3000
+    };
+  }
+
+  function load(d, excluded, bookmarks, cfg) {
     state.repoBookmarks = new Set((bookmarks && bookmarks.keys) || []);
     refreshBookmarks();
     const c = d.cost || {};
-    state.C = { usdEur: c.usdEur ?? 0.92, ship: c.ship ?? 2100, duty: c.duty ?? 0.1, trans: c.trans ?? 1500 };
+    state.C = DIR === 'de-kr' ? krCosts(d, cfg) : { usdEur: c.usdEur ?? 0.92, ship: c.ship ?? 2100, duty: c.duty ?? 0.1, trans: c.trans ?? 1500 };
     state.date = d.date;
     state.repoExcluded = new Set((excluded && excluded.codes) || []);
     const C = state.C;
     state.cars = d.cars.map((r) => {
-      const usd = r[5], de = r[6];
-      const car_eur = usd * C.usdEur;
-      const duty = (car_eur + C.ship) * C.duty;
-      const final = car_eur + C.ship + duty + C.trans;
+      const usd = r[5], de = r[6], make = d.makes[r[0]];
       const de_net = de / (1 + VAT);
+      let cost, sell, kr_net = null;
+      if (DIR === 'de-kr') {
+        kr_net = usd * C.usdEur / (1 + C.vat);
+        const cif = de_net + C.deTrans + C.ship;
+        const duty = cif * (C.dutyFree.has(make) ? 0 : C.dutyDefault);
+        const sct = (cif + duty) * C.sct;
+        cost = cif + duty + sct + sct * C.edu + C.krPort + C.cert;
+        sell = kr_net;
+      } else {
+        const car_eur = usd * C.usdEur;
+        const duty = (car_eur + C.ship) * C.duty;
+        cost = car_eur + C.ship + duty + C.trans;
+        sell = de_net;
+      }
       return {
-        make: d.makes[r[0]], model: d.models[r[1]], year: r[2], fuel: d.fuels[r[3]], km: r[4] * 1000,
-        usd, de, de_net, final, margin: de_net - final, comps: r[7], code: String(r[8] || ''),
+        make, model: d.models[r[1]], year: r[2], fuel: d.fuels[r[3]], km: r[4] * 1000,
+        usd, de, de_net, kr_net, cost, sell, margin: sell - cost, comps: r[7], code: String(r[8] || ''),
         de_ids: (r[9] || []).map(String).filter((id) => /^\d+$/.test(id))
       };
     });
@@ -108,8 +133,8 @@
       .filter(([, a]) => a.length >= 3)
       .map(([key, a]) => ({
         key, make: a[0].make, name: a[0].make + ' ' + a[0].model, year: a[0].year, fuel: a[0].fuel, cars: a.length,
-        final: Math.round(d3.median(a, (c) => c.final)),
-        de_net: Math.round(d3.median(a, (c) => c.de_net)),
+        cost: Math.round(d3.median(a, (c) => c.cost)),
+        sell: Math.round(d3.median(a, (c) => c.sell)),
         margin: Math.round(d3.median(a, (c) => c.margin)),
         comps: d3.median(a, (c) => c.comps)
       }))
@@ -129,7 +154,7 @@
 
   const inFilters = (r) => {
     const b = state.band;
-    return (!state.make || r.make === state.make) && (!b || (r.de_net > b[0] && (b[1] == null || r.de_net <= b[1])));
+    return (!state.make || r.make === state.make) && (!b || (r.sell > b[0] && (b[1] == null || r.sell <= b[1])));
   };
 
   function cell(tr, text, cls) {
@@ -176,8 +201,11 @@
     const t = document.createElement('table');
     t.className = 'inner';
     const hr = document.createElement('tr');
-    ['Mileage', 'Price Korea', 'Total cost', 'German net price', 'Margin', 'Mangocar', 'Trim check'].forEach((h, i) => {
-      const th = document.createElement('th'); th.textContent = h; if (i >= 5) th.className = 'l'; hr.appendChild(th);
+    const heads = DIR === 'de-kr'
+      ? ['Mileage', 'German net price', 'Total cost', 'Price Korea', 'Korea net price', 'Margin', 'Mangocar', 'Trim check']
+      : ['Mileage', 'Price Korea', 'Total cost', 'German net price', 'Margin', 'Mangocar', 'Trim check'];
+    heads.forEach((h, i) => {
+      const th = document.createElement('th'); th.textContent = h; if (i >= heads.length - 2) th.className = 'l'; hr.appendChild(th);
     });
     const thead = document.createElement('thead'); thead.appendChild(hr); t.appendChild(thead);
     const body = document.createElement('tbody');
@@ -185,9 +213,16 @@
       const row = document.createElement('tr');
       if (c.excluded) row.className = 'off';
       cell(row, d3.format(',')(c.km) + ' km');
-      cell(row, '$' + eur(c.usd));
-      cell(row, '€' + eur(c.final));
-      cell(row, '€' + eur(c.de_net));
+      if (DIR === 'de-kr') {
+        cell(row, '€' + eur(c.de_net));
+        cell(row, '€' + eur(c.cost));
+        cell(row, '$' + eur(c.usd));
+        cell(row, '€' + eur(c.kr_net));
+      } else {
+        cell(row, '$' + eur(c.usd));
+        cell(row, '€' + eur(c.cost));
+        cell(row, '€' + eur(c.de_net));
+      }
       cell(row, fmtMargin(Math.round(c.margin)), c.margin > 0 ? 'good' : 'bad');
       const m = cell(row, '', 'l links');
       if (c.code) link(m, 'https://mangoworldcar.com/en/car-detail/' + encodeURIComponent(c.code), 'Open listing ↗');
@@ -238,8 +273,8 @@
       cell(tr, r.name, 'r');
       cell(tr, String(r.year), 'c');
       cell(tr, r.fuel, 'c');
-      cell(tr, '€' + eur(r.final));
-      cell(tr, '€' + eur(r.de_net));
+      cell(tr, '€' + eur(r.cost));
+      cell(tr, '€' + eur(r.sell));
       cell(tr, fmtMargin(r.margin), r.margin > 0 ? 'good' : 'bad');
       cell(tr, String(r.cars), 'c');
       cell(tr, String(r.comps), r.comps < 6 ? 'bad c' : 'c');
@@ -309,17 +344,30 @@
   async function start() {
     wire();
     try {
-      const [d, ex, bm] = await Promise.all([
+      const [d, ex, bm, cfg] = await Promise.all([
         fetch('data/data.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
         fetch('data/excluded.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { codes: [] })).catch(() => ({ codes: [] })),
-        fetch('data/bookmarks.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { keys: [] })).catch(() => ({ keys: [] }))
+        fetch(BM_FILE, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { keys: [] })).catch(() => ({ keys: [] })),
+        DIR === 'de-kr' ? fetch('data/cost-de-kr.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : null
       ]);
-      load(d, ex, bm);
+      load(d, ex, bm, cfg);
       setText('data-date', /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? d3.utcFormat('%-d %b %Y')(new Date(d.date + 'T00:00:00Z')) : String(d.date));
-      setText('c-fx', String(state.C.usdEur));
-      setText('c-ship', '€' + eur(state.C.ship));
-      setText('c-duty', pct(state.C.duty));
-      setText('c-trans', '€' + eur(state.C.trans));
+      const C = state.C;
+      setText('c-fx', String(C.usdEur));
+      setText('c-ship', '€' + eur(C.ship));
+      if (DIR === 'de-kr') {
+        setText('c-detrans', '€' + eur(C.deTrans));
+        setText('c-duty', pct(C.dutyDefault));
+        setText('c-dutyfree', [...C.dutyFree].sort(d3.ascending).join(', ') || 'none');
+        setText('c-sct', d3.format('.1~%')(C.sct));
+        setText('c-edu', pct(C.edu));
+        setText('c-krport', '€' + eur(C.krPort));
+        setText('c-cert', '€' + eur(C.cert));
+        setText('c-vat', d3.format('.2f')(1 + C.vat));
+      } else {
+        setText('c-duty', pct(C.duty));
+        setText('c-trans', '€' + eur(C.trans));
+      }
       recompute();
     } catch (e) {
       $('rows').replaceChildren();
