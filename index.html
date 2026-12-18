@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S.Korea → Germany Car Margins</title>
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <main class="kd">
@@ -40,7 +40,7 @@
       <dt>Sea freight (RoRo)</dt><dd id="c-ship">—</dd>
       <dt>Customs duty</dt><dd>= <span id="c-duty">—</span> of (car + freight)</dd>
       <dt>Transport + TÜV</dt><dd id="c-trans">—</dd>
-      <dt class="hl">German net price</dt><dd class="hl">= mobile.de price ÷ 1.19 (19% VAT)</dd>
+      <dt class="hl">German net price</dt><dd class="hl">= mobile.de price ÷ 1.19 (19% VAT) − 7.5% trim adjustment</dd>
     </dl>
   </section>
 
@@ -95,7 +95,7 @@
     <ul>
       <li>- Data: hyunwook-in.github.io/mangocar-germany, copied weekly</li>
       <li>- German price: median mobile.de asking price, same model · year · fuel, mileage ±30%, at least 4 listings</li>
-      <li>- Trim and options are not matched</li>
+      <li>- Trim and options are not matched, so the German price is lowered 7.5% (estimate)</li>
       <li>- B2B: no import VAT; German price net (÷ 1.19)</li>
       <li>- Duty 10% for all cars (Korean-made cars may get 0% under the EU–Korea FTA)</li>
       <li>- Not included: registration, cleanup, financing</li>
@@ -103,6 +103,6 @@
   </details>
 </main>
 <script src="assets/d3.min.js"></script>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/app.js?v=9"></script>
 </body>
 </html>

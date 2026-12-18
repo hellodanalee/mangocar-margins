@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const VAT = 0.19;
+  const TRIM = 0.075; // German price lowered for trims and options that are not matched
   const TOP = 100;
   const eur = d3.format(',.0f');
   const pct = d3.format('.0%');
@@ -75,7 +76,7 @@
       const car_eur = usd * C.usdEur;
       const duty = (car_eur + C.ship) * C.duty;
       const final = car_eur + C.ship + duty + C.trans;
-      const de_net = de / (1 + VAT);
+      const de_net = de / (1 + VAT) * (1 - TRIM);
       return {
         make: d.makes[r[0]], model: d.models[r[1]], year: r[2], fuel: d.fuels[r[3]], km: r[4] * 1000,
         usd, de, de_net, final, margin: de_net - final, comps: r[7], code: String(r[8] || ''),
