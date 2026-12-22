@@ -3,7 +3,7 @@
   const VAT = 0.19;
   const TRIM = 0.075; // German price lowered for trims and options that are not matched
   const NEGO = 1500; // EUR taken off the German net price for the usual buyer negotiation
-  const MIN_MARGIN = 1000; // EUR, cars at or above this count in the top stats
+  const MIN_MARGIN = 2000; // EUR, cars at or above this count in the top stats
   const TOP = 100;
   const eur = d3.format(',.0f');
   const pct = d3.format('.0%');
