@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S.Korea → Germany Car Margins</title>
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=11">
 </head>
 <body>
 <main class="kd">
@@ -12,12 +12,12 @@
     <p class="muted" style="text-align: right;">Recent Update : <span id="data-date">—</span></p>
     <h1>S.Korea → Germany Car Margins</h1>
     <ul class="bullets">
-      <li><b id="t-pos">—</b> of <span id="t-cars">—</span> cars (<span id="t-share">—</span>) have a margin of €2,000 or more</li>
+      <li><b id="t-pos">—</b> of <span id="t-cars">—</span> cars (<span id="t-share">—</span>) have a margin of €1,000 or more</li>
     </ul>  </header>
 
   <section class="tiles" id="kpis">
     <div class="card">
-      <div class="muted">Cars with margin ≥ €2,000</div>
+      <div class="muted">Cars with margin ≥ €1,000</div>
       <div class="big" id="k-pos">—</div>
       <div class="was"><span id="k-share">—</span> of <span id="k-cars">—</span> cars compared</div>
     </div>
@@ -40,7 +40,7 @@
       <dt>Sea freight (RoRo)</dt><dd id="c-ship">—</dd>
       <dt>Customs duty</dt><dd>= <span id="c-duty">—</span> of (car + freight)</dd>
       <dt>Transport + TÜV</dt><dd id="c-trans">—</dd>
-      <dt class="hl">German net price</dt><dd class="hl">= mobile.de price ÷ 1.19 (19% VAT) − 7.5% trim adjustment</dd>
+      <dt class="hl">German net price</dt><dd class="hl">= mobile.de price ÷ 1.19 (19% VAT) − 7.5% trim adjustment − €1,500 negotiation</dd>
     </dl>
   </section>
 
@@ -96,6 +96,7 @@
       <li>- Data: hyunwook-in.github.io/mangocar-germany, copied weekly</li>
       <li>- German price: median mobile.de asking price, same model · year · fuel, mileage ±30%, at least 4 listings</li>
       <li>- Trim and options are not matched, so the German price is lowered 7.5% (estimate)</li>
+      <li>- Buyers usually negotiate the asking price down, so €1,500 is taken off the German net price (estimate)</li>
       <li>- B2B: no import VAT; German price net (÷ 1.19)</li>
       <li>- Duty 10% for all cars (Korean-made cars may get 0% under the EU–Korea FTA)</li>
       <li>- Not included: registration, cleanup, financing</li>
@@ -103,6 +104,6 @@
   </details>
 </main>
 <script src="assets/d3.min.js"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=11"></script>
 </body>
 </html>

@@ -2,6 +2,8 @@
   'use strict';
   const VAT = 0.19;
   const TRIM = 0.075; // German price lowered for trims and options that are not matched
+  const NEGO = 1500; // EUR taken off the German net price for the usual buyer negotiation
+  const MIN_MARGIN = 1000; // EUR, cars at or above this count in the top stats
   const TOP = 100;
   const eur = d3.format(',.0f');
   const pct = d3.format('.0%');
@@ -76,7 +78,7 @@
       const car_eur = usd * C.usdEur;
       const duty = (car_eur + C.ship) * C.duty;
       const final = car_eur + C.ship + duty + C.trans;
-      const de_net = de / (1 + VAT) * (1 - TRIM);
+      const de_net = de / (1 + VAT) * (1 - TRIM) - NEGO;
       return {
         make: d.makes[r[0]], model: d.models[r[1]], year: r[2], fuel: d.fuels[r[3]], km: r[4] * 1000,
         usd, de, de_net, final, margin: de_net - final, comps: r[7], code: String(r[8] || ''),
@@ -90,7 +92,7 @@
     const ex = excludedSet();
     state.cars.forEach((c) => { c.excluded = ex.has(c.code); });
     const kept = state.cars.filter((c) => !c.excluded);
-    const pos = kept.filter((c) => c.margin >= 2000);
+    const pos = kept.filter((c) => c.margin >= MIN_MARGIN);
     const medPos = d3.median(pos, (c) => c.margin);
     const q75 = d3.quantile(pos.map((c) => c.margin).sort(d3.ascending), 0.75);
     setText('t-pos', d3.format(',')(pos.length));
