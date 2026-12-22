@@ -3,7 +3,7 @@
 A static page that compares Mangocar's Korean stock with mobile.de prices, for a B2B import under fiscal clearance:
 
 - Total cost = Korean price (USD → EUR) + sea freight + 10% duty + transport and TÜV. No import VAT.
-- Margin = German market price ÷ 1.19 (net of VAT) − total cost.
+- Margin = German market price ÷ 1.19 (net of VAT) − 7.5% trim adjustment − €1,500 negotiation − total cost.
 
 ## Files
 
