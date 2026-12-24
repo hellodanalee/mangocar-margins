@@ -257,7 +257,23 @@
     <p class="lead" data-i18n="poolIntro"></p>
     <div class="tablewrap"><table>
       <thead><tr>
-        <th data-i18n="colAdded"></th><th data-i18n="colSide"></th><th data-i18n="colCar"></th><th data-i18n="colBody"></th><th data-i18n="colFuel"></th><th class="num" data-i18n="colYear"></th><th class="num">km</th><th class="num" data-i18n="colPrice"></th><th data-i18n="colSellerLoc"></th><th data-i18n="colText"></th><th class="owner-only"></th>
+        <th data-p="createdAt" class="sort desc" data-i18n="colDate"></th>
+        <th class="num" data-i18n="colMargin"></th>
+        <th data-p="krName" class="sort grp" data-i18n="colKrCar"></th>
+        <th data-p="krYear" class="sort num" data-i18n="colYear"></th>
+        <th data-p="krKm" class="sort num">km</th>
+        <th data-p="krKrw" class="sort num" data-i18n="colKrPrice"></th>
+        <th class="num" data-i18n="colLanded"></th>
+        <th data-p="deName" class="sort grp" data-i18n="colDeCar"></th>
+        <th data-p="deYear" class="sort num" data-i18n="colYear"></th>
+        <th data-p="deKm" class="sort num">km</th>
+        <th data-p="deEur" class="sort num" data-i18n="colPrice"></th>
+        <th class="num">net</th>
+        <th data-p="krSrc" class="sort" data-i18n="colKrSrc"></th>
+        <th data-p="deSrc" class="sort" data-i18n="colDeSeller"></th>
+        <th data-p="rating" class="sort" data-i18n="colRating"></th>
+        <th data-i18n="colNote"></th>
+        <th class="owner-only"></th>
       </tr></thead>
       <tbody id="tb-pool"></tbody>
     </table></div>
@@ -338,8 +354,7 @@
       err_image_rejected: "One image can't be read. Replace it with another file.", err_invalid_json: "Couldn't read the screenshots as listings. Try again or use sharper screenshots.",
       err_images_unavailable: "Images can't be sent from this screen.", err_cancelled: "Calculation cancelled.", err_other: "Calculation failed. Click Calculate again.",
       poolIntro: "Listings without a match yet: same make, model, body and year, mileage within ±30%. When matching screenshots arrive, they move to Matches automatically.",
-      colAdded: "Added", colSide: "Side", colCar: "Car", colBody: "Body", colSellerLoc: "Seller, location", colText: "Listing text",
-      sKr: "🇰🇷 Korea", sDe: "🇩🇪 Germany", noPool: "No unmatched listings.",
+      noPool: "No unmatched listings.",
       rematch: "Match again", rematched: "Moved {n} to Matches.", noNew: "No new matches.", rematchFail: "Couldn't match again.",
       p_eurKrw: "Exchange rate: 1 EUR = KRW", p_usdKrw: "Exchange rate: 1 USD = KRW (Mangocar prices)", p_fees: "Seller + domestic fees (KRW)",
       p_ship: "Shipping (EUR)", p_duty: "Duty (%) on car + shipping", p_tuv: "TÜV + transport in Germany (EUR)", p_nego: "Negotiation (EUR)",
@@ -401,8 +416,7 @@
       err_image_rejected: "읽을 수 없는 이미지가 있어요. 다른 파일로 바꿔 주세요.", err_invalid_json: "스크린샷을 매물로 읽지 못했어요. 다시 누르거나 더 선명한 스크린샷을 써 주세요.",
       err_images_unavailable: "이 화면에서는 이미지를 보낼 수 없어요.", err_cancelled: "계산을 취소했어요.", err_other: "계산하지 못했어요. 계산을 다시 눌러 주세요.",
       poolIntro: "같은 제조사·모델·차체·연식이고 주행거리 ±30% 안의 짝이 아직 없는 매물이에요. 맞는 스크린샷이 들어오면 자동으로 비교로 옮겨져요.",
-      colAdded: "추가일", colSide: "구분", colCar: "차량", colBody: "차체", colSellerLoc: "판매자, 위치", colText: "원문",
-      sKr: "🇰🇷 한국", sDe: "🇩🇪 독일", noPool: "대기 중인 매물이 없어요.",
+      noPool: "대기 중인 매물이 없어요.",
       rematch: "다시 매칭", rematched: "{n}건을 비교로 옮겼어요.", noNew: "새로 맞는 짝이 없어요.", rematchFail: "다시 매칭하지 못했어요.",
       p_eurKrw: "환율: 1 EUR = KRW", p_usdKrw: "환율: 1 USD = KRW (망고카 가격용)", p_fees: "매도비 + 국내처리비 (KRW)",
       p_ship: "배값 (EUR)", p_duty: "관세율 (%) · 차값+배값에 부과", p_tuv: "TÜV + 독일 내 운송비 (EUR)", p_nego: "네고비 (EUR)",
@@ -464,8 +478,7 @@
       err_image_rejected: "Ein Bild kann nicht gelesen werden. Durch eine andere Datei ersetzen.", err_invalid_json: "Die Screenshots konnten nicht als Angebote gelesen werden. Erneut versuchen oder schärfere Screenshots verwenden.",
       err_images_unavailable: "Von hier aus können keine Bilder gesendet werden.", err_cancelled: "Berechnung abgebrochen.", err_other: "Berechnung fehlgeschlagen. Erneut auf Berechnen klicken.",
       poolIntro: "Angebote ohne Gegenstück: gleiche Marke, gleiches Modell, gleiche Karosserie und gleiches Baujahr, Laufleistung ±30 %. Sobald passende Screenshots kommen, wandern sie automatisch zu den Vergleichen.",
-      colAdded: "Hinzugefügt", colSide: "Seite", colCar: "Fahrzeug", colBody: "Karosserie", colSellerLoc: "Händler, Ort", colText: "Inseratstext",
-      sKr: "🇰🇷 Korea", sDe: "🇩🇪 Deutschland", noPool: "Keine offenen Angebote.",
+      noPool: "Keine offenen Angebote.",
       rematch: "Erneut abgleichen", rematched: "{n} zu den Vergleichen verschoben.", noNew: "Keine neuen Treffer.", rematchFail: "Erneuter Abgleich fehlgeschlagen.",
       p_eurKrw: "Wechselkurs: 1 EUR = KRW", p_usdKrw: "Wechselkurs: 1 USD = KRW (Mangocar-Preise)", p_fees: "Verkäufer- und Inlandsgebühren (KRW)",
       p_ship: "Seefracht (EUR)", p_duty: "Zoll (%) auf Fahrzeug + Fracht", p_tuv: "TÜV + Transport in Deutschland (EUR)", p_nego: "Verhandlung (EUR)",
@@ -602,25 +615,46 @@
   }));
 
   // ---------- pool ----------
+  // Same columns as the matches table; the side that is still missing shows "–".
+  let poolKey = "createdAt", poolDir = "desc";
   function renderPool() {
     const tbody = $("#tb-pool"); tbody.textContent = "";
-    const pool = listings.filter(l => !l.matched).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
-    $("#n-pool").textContent = pool.length;
-    if (!pool.length) { tbody.append(el("tr", {}, [el("td", { colspan: 11, class: "empty", text: t("noPool") })])); return; }
-    for (const l of pool) {
+    const rows = listings.filter(l => !l.matched).map(l => {
+      const k = l.side === "kr" ? l : null, d = l.side === "de" ? l : null;
+      return { l, k, d, createdAt: l.createdAt || "", krName: k && carName(k), krYear: k?.year, krKm: k?.km, krKrw: k?.krw, krSrc: k && (srcLabel(k.source) || k.seller || t("screenshotSrc")),
+        deName: d && carName(d), deYear: d?.year, deKm: d?.km, deEur: d?.eur, deSrc: d?.seller, rating: d && (ratingRank(d.rating) || null) };
+    });
+    $("#n-pool").textContent = rows.length;
+    if (!rows.length) { tbody.append(el("tr", {}, [el("td", { colspan: 17, class: "empty", text: t("noPool") })])); return; }
+    rows.sort((a, b) => {
+      const x = a[poolKey], y = b[poolKey];
+      if (x == null || y == null) return (x == null) - (y == null);
+      const c = typeof x === "string" ? x.localeCompare(y) : x - y;
+      return poolDir === "asc" ? c : -c;
+    });
+    const td = (cls, text) => el("td", { class: cls, text: text || "–" });
+    for (const { l, k, d, krName, krSrc, deName } of rows) {
+      const src = el("td"), u = safeUrl(k?.link);
+      if (u) src.append(el("a", { href: u, target: "_blank", rel: "noopener", text: krSrc, title: k.source || "" })); else src.textContent = krSrc || "–";
+      const note = joinC([tb(l.body), tf(l.fuel), l.title]);
       const tr = el("tr", {}, [
-        el("td", { text: day(l.createdAt) }), el("td", { class: "flag", text: l.side === "kr" ? "🇰🇷" : "🇩🇪", title: l.side === "kr" ? t("sKr") : t("sDe"), "aria-label": l.side === "kr" ? t("sKr") : t("sDe") }),
-        el("td", { text: carName(l) }), el("td", { text: tb(l.body) }), el("td", { text: tf(l.fuel) }),
-        el("td", { class: "num", text: l.year ?? "" }), el("td", { class: "num", text: fmt(l.km) }),
-        el("td", { class: "num", text: l.side === "kr" ? "₩" + krw(l.krw) : eur(l.eur) }),
-        el("td", { class: "wrapc", title: joinC([l.seller, l.location]) }, [joinC([l.seller, l.location]), l.rating ? " " : "", ratingBadge(l.rating)]),
-        el("td", { class: "wrapc", text: l.title || "" })
+        td("", day(l.createdAt)), td("mcell num", ""),
+        td("grp", krName), td("num", k?.year), td("num", fmt(k?.km)), td("num", k?.krw ? "₩" + krw(k.krw) : ""), td("num", k?.krw ? eur(landed(k.krw)) : ""),
+        td("grp", deName), td("num", d?.year), td("num", fmt(d?.km)), td("num", eur(d?.eur)), td("num", d?.eur ? eur(net(d.eur)) : ""),
+        src, el("td", { class: "seller", text: d?.seller || "–", title: d ? joinC([d.seller, d.location]) : "" }),
+        el("td", {}, [d ? ratingBadge(d.rating) : "–"]), el("td", { class: "wrapc", text: note, title: note })
       ]);
       const act = el("td", { class: "owner-only" });
       if (canWrite) { const b = el("button", { class: "del", title: t("del"), "aria-label": t("del"), text: "✕" }); b.onclick = () => delListing(l); act.append(b); }
       tr.append(act); tbody.append(tr);
     }
   }
+  document.querySelectorAll("th.sort[data-p]").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.p;
+    if (poolKey === k) poolDir = poolDir === "asc" ? "desc" : "asc"; else { poolKey = k; poolDir = ["krName", "deName", "krSrc", "deSrc"].includes(k) ? "asc" : "desc"; }
+    document.querySelectorAll("th.sort[data-p]").forEach(x => x.classList.remove("asc", "desc"));
+    th.classList.add(poolDir); renderPool();
+  }));
 
   // ---------- settings ----------
   function renderParams() {
@@ -1009,7 +1043,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
   }
   $("#trim-toggle").onclick = () => {
     trimOn = !trimOn; try { localStorage.setItem("trimOn", trimOn ? "1" : "0"); } catch {}
-    renderTrim(); renderRoute(); renderResults(); renderMarket();
+    renderTrim(); renderRoute(); renderResults(); renderPool(); renderMarket();
   };
   function renderAll() { applyStatic(); renderBands(); renderTrim(); renderRoute(); renderParams(); renderResults(); renderPool(); renderMarket(); }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
@@ -1059,7 +1093,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
     if (!db) { clearTimeout(timer); $("#loading-note").textContent = t("signIn"); return; }
     try { canWrite = user ? !!(await user.canEdit()) : false; } catch { canWrite = false; }
     applyRole(); applyStatic();
-    db.doc("config/params").onSnapshot(s => { P = { ...DEFAULTS, ...(s.exists ? s.data() : {}) }; renderParams(); renderTrim(); renderRoute(); renderResults(); renderMarket(); }, () => {});
+    db.doc("config/params").onSnapshot(s => { P = { ...DEFAULTS, ...(s.exists ? s.data() : {}) }; renderParams(); renderTrim(); renderRoute(); renderResults(); renderPool(); renderMarket(); }, () => {});
     db.collection("results").onSnapshot(s => {
       if (!s.metadata.fromCache) { clearTimeout(timer); $("#loading-note").textContent = ""; }
       results = s.docs.map(d => ({ id: d.id, ...d.data() })); renderResults(); renderMarket();
