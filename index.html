@@ -173,7 +173,6 @@
         <th data-i18n="colBasis"></th>
         <th class="num" data-i18n="colLanded"></th>
         <th class="num">mobile.de net</th>
-        <th data-mk="est" class="sort num" data-i18n="colEst"></th>
         <th data-mk="cars" class="sort num" data-i18n="colStock"></th>
         <th data-mk="comps" class="sort num" data-i18n="colListings"></th>
         <th></th>
@@ -303,7 +302,7 @@
       cMargin: "Margin", cKrKm: "Korea km", cKrPrice: "Korea price", cLanded: "Landed", cDeKm: "Germany km", cPrice: "Price",
       cKrSrc: "Korean source", cDeSeller: "mobile.de seller", cMarket: "mobile.de price", cListings: "Listings", cBasisLink: "Basis, link",
       mango: "Mangocar ↗", mangoName: "Mangocar", link: "Link",
-      marketNote: "Market estimate is shown next to real results for comparison. Real: margin, landed cost and net are medians of the real comparisons. Estimate: calculated from the mobile.de market median per car, without matching trims or options. Only groups with 3 or more Mangocar cars are listed. Changes in Settings and the trim adjustment apply here too.",
+      marketNote: "Real: margin, landed cost and net are medians of the real comparisons. Estimate: calculated from the mobile.de market median per car, without matching trims or options. Only groups with 3 or more Mangocar cars are listed. Changes in Settings and the trim adjustment apply here too.",
       noModels: "No models match these filters.", noStock: "Couldn't read the Mangocar stock data.",
       dupLabel: "Repeats", dupAll: "All", dupKr: "Repeated Korean cars", dupDe: "Repeated mobile.de cars", showAll: "Show all",
       dupInfo: "Repeated Korean cars: {kr}. Repeated mobile.de cars: {de}. Click a yellow tag to see only that car.",
@@ -365,7 +364,7 @@
       cMargin: "마진", cKrKm: "한국 km", cKrPrice: "한국 가격", cLanded: "도착가", cDeKm: "독일 km", cPrice: "판매가",
       cKrSrc: "한국 출처", cDeSeller: "mobile.de 판매자", cMarket: "mobile.de 가격", cListings: "비교 매물", cBasisLink: "근거, 링크",
       mango: "망고카 ↗", mangoName: "망고카", link: "링크",
-      marketNote: "시세 추정 마진은 실제 비교한 모델에만 비교용으로 보여요. 실제: 마진·도착가·net이 실제 비교 결과의 중간값이에요. 추정: 차마다 mobile.de 시세 중간값으로 계산한 값이라 트림·옵션은 맞추지 않았어요. 망고카 재고 3대 이상인 묶음만 보여요. 설정 값과 트림 보정도 함께 적용돼요.",
+      marketNote: "실제: 마진·도착가·net이 실제 비교 결과의 중간값이에요. 추정: 차마다 mobile.de 시세 중간값으로 계산한 값이라 트림·옵션은 맞추지 않았어요. 망고카 재고 3대 이상인 묶음만 보여요. 설정 값과 트림 보정도 함께 적용돼요.",
       noModels: "조건에 맞는 모델이 없어요.", noStock: "망고카 재고 데이터를 읽지 못했어요.",
       dupLabel: "중복", dupAll: "전체", dupKr: "한국 차 중복만", dupDe: "mobile.de 차 중복만", showAll: "전체 보기",
       dupInfo: "한국 차 중복 {kr}건, mobile.de 차 중복 {de}건. 노란 표시를 누르면 그 차만 모아 봐요.",
@@ -427,7 +426,7 @@
       cMargin: "Marge", cKrKm: "km Korea", cKrPrice: "Preis Korea", cLanded: "Ankunft", cDeKm: "km Deutschland", cPrice: "Preis",
       cKrSrc: "Quelle Korea", cDeSeller: "mobile.de-Händler", cMarket: "mobile.de-Preis", cListings: "Inserate", cBasisLink: "Basis, Link",
       mango: "Mangocar ↗", mangoName: "Mangocar", link: "Link",
-      marketNote: "Die Marktschätzung steht zum Vergleich neben echten Ergebnissen. Echt: Marge, Ankunftspreis und Netto sind Mediane der echten Vergleiche. Schätzung: je Fahrzeug aus dem mobile.de-Marktmedian berechnet, ohne Abgleich von Ausstattung und Extras. Nur Gruppen mit mindestens 3 Mangocar-Fahrzeugen. Einstellungen und Ausstattungsabschlag gelten auch hier.",
+      marketNote: "Echt: Marge, Ankunftspreis und Netto sind Mediane der echten Vergleiche. Schätzung: je Fahrzeug aus dem mobile.de-Marktmedian berechnet, ohne Abgleich von Ausstattung und Extras. Nur Gruppen mit mindestens 3 Mangocar-Fahrzeugen. Einstellungen und Ausstattungsabschlag gelten auch hier.",
       noModels: "Keine Modelle für diese Filter.", noStock: "Die Mangocar-Bestandsdaten konnten nicht gelesen werden.",
       dupLabel: "Doppelte", dupAll: "Alle", dupKr: "Doppelte Korea-Fahrzeuge", dupDe: "Doppelte mobile.de-Fahrzeuge", showAll: "Alle zeigen",
       dupInfo: "Doppelte Korea-Fahrzeuge: {kr}. Doppelte mobile.de-Fahrzeuge: {de}. Gelbes Etikett anklicken, um nur dieses Fahrzeug zu sehen.",
@@ -880,7 +879,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
   }
   function renderMarket() {
     const tbody = $("#tb-market"); if (!tbody) return; tbody.textContent = "";
-    if (!STOCK) { tbody.append(el("tr", {}, [el("td", { colspan: 12, class: "empty", text: t("noStock") })])); return; }
+    if (!STOCK) { tbody.append(el("tr", {}, [el("td", { colspan: 11, class: "empty", text: t("noStock") })])); return; }
     fillT($("#mk-intro"), "mkIntro", { date: el("b", { text: STOCK.date }) });
     const all = buildGroups();
     renderKpi(all);
@@ -906,7 +905,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
     if (!filtered) rows = rows.slice(0, 100).concat(rows.slice(100).filter(x => x.real.length));
     $("#n-market").textContent = all.filter(x => x.real.length).length;
     $("#mk-count").textContent = filtered ? t("groups", { n: fmt(total) }) : t("topGroups", { n: fmt(total) });
-    if (!rows.length) { tbody.append(el("tr", {}, [el("td", { colspan: 12, class: "empty", text: t("noModels") })])); return; }
+    if (!rows.length) { tbody.append(el("tr", {}, [el("td", { colspan: 11, class: "empty", text: t("noModels") })])); return; }
     for (const x of rows) {
       const isOpen = mk.open.has(x.key), n = x.count + x.real.length;
       const btn = el("button", { class: "linkbtn", "aria-expanded": String(isOpen), text: isOpen ? t("hide", { n }) : t("showCars", { n }) });
@@ -920,7 +919,6 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
         el("td", { text: x.name }), el("td", { class: "num", text: x.year ?? "" }), el("td", { text: tf(x.fuel) }),
         el("td", { class: "grp mcell " + mcls(x.margin), text: signEur(x.margin) }), el("td", {}, [src]),
         el("td", { class: "num", text: eur(x.landed) }), el("td", { class: "num", text: eur(x.net) }),
-        el("td", { class: "num small", text: x.real.length ? signEur(x.est) : "" }),
         el("td", { class: "num", text: x.count || "–" }), el("td", { class: "num", text: x.comps ?? "–" }),
         el("td", {}, [btn])
       ]));
@@ -933,7 +931,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
     const b = el("tbody"); rows.forEach(r => b.append(r)); tbl.append(b); return tbl;
   }
   function subRow(x) {
-    const td = el("td", { colspan: 12 });
+    const td = el("td", { colspan: 11 });
     if (x.real.length) {
       td.append(el("div", { class: "subh", text: t("subReal", { n: x.real.length, med: signEur(x.margin), best: signEur(x.actual) }) }));
       const rs = [...x.real].sort((a, b) => (marginOf(b) ?? -1e9) - (marginOf(a) ?? -1e9)).map(r => {
