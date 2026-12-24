@@ -343,7 +343,7 @@
       noResults: "No matches yet. Upload screenshots to create the first one.", loading: "Loading…",
       notConnected: "Not connected to the data yet. Check that you're signed in to Claude.", signIn: "Sign in to Claude to see matches.", loadFail: "Couldn't load matches. Reload the page.",
       delResult: "Delete this match", delFail: "Couldn't delete: {e}", del: "Delete",
-      memo_fromPool: "Matched from Unmatched", memo_prevDe: "Matched with an earlier mobile.de listing", screenshotSrc: "Encar screenshot",
+      memo_fromPool: "Matched from Unmatched", memo_prevDe: "Matched with an earlier mobile.de listing", screenshotSrc: "Encar screenshot", mangoShot: "Mangocar screenshot",
       dropKrTitle: "Korean screenshots", dropKrText: "Drop Encar or other Korean listing screenshots here, or click to choose",
       dropDeTitle: "German screenshots", dropDeText: "Drop mobile.de listing screenshots here, or click to choose",
       calc: "Calculate", clear: "Clear", remove: "Remove",
@@ -406,7 +406,7 @@
       noResults: "아직 비교 결과가 없어요. 스크린샷을 올려서 시작하세요.", loading: "불러오는 중…",
       notConnected: "데이터에 아직 연결되지 않았어요. Claude 로그인 상태를 확인해 주세요.", signIn: "Claude에 로그인하면 비교 결과를 볼 수 있어요.", loadFail: "비교 결과를 불러오지 못했어요. 페이지를 새로 고쳐 주세요.",
       delResult: "이 비교 삭제", delFail: "삭제하지 못했어요: {e}", del: "삭제",
-      memo_fromPool: "대기 목록에서 매칭", memo_prevDe: "이전 mobile.de 매물과 매칭", screenshotSrc: "엔카 스크린샷",
+      memo_fromPool: "대기 목록에서 매칭", memo_prevDe: "이전 mobile.de 매물과 매칭", screenshotSrc: "엔카 스크린샷", mangoShot: "망고카 스크린샷",
       dropKrTitle: "한국 스크린샷", dropKrText: "엔카 등 한국 매물 리스트 스크린샷을 끌어 놓거나 눌러서 고르세요",
       dropDeTitle: "독일 스크린샷", dropDeText: "mobile.de 매물 리스트 스크린샷을 끌어 놓거나 눌러서 고르세요",
       calc: "계산", clear: "비우기", remove: "빼기",
@@ -469,7 +469,7 @@
       noResults: "Noch keine Vergleiche. Screenshots hochladen, um den ersten zu erstellen.", loading: "Wird geladen…",
       notConnected: "Noch nicht mit den Daten verbunden. Prüfen, ob du bei Claude angemeldet bist.", signIn: "Bei Claude anmelden, um die Vergleiche zu sehen.", loadFail: "Vergleiche konnten nicht geladen werden. Seite neu laden.",
       delResult: "Diesen Vergleich löschen", delFail: "Löschen fehlgeschlagen: {e}", del: "Löschen",
-      memo_fromPool: "Aus Offen abgeglichen", memo_prevDe: "Mit früherem mobile.de-Inserat abgeglichen", screenshotSrc: "Encar-Screenshot",
+      memo_fromPool: "Aus Offen abgeglichen", memo_prevDe: "Mit früherem mobile.de-Inserat abgeglichen", screenshotSrc: "Encar-Screenshot", mangoShot: "Mangocar-Screenshot",
       dropKrTitle: "Screenshots Korea", dropKrText: "Screenshots von Encar oder anderen koreanischen Angebotslisten hier ablegen oder klicken",
       dropDeTitle: "Screenshots Deutschland", dropDeText: "Screenshots von mobile.de-Angebotslisten hier ablegen oder klicken",
       calc: "Berechnen", clear: "Leeren", remove: "Entfernen",
@@ -566,6 +566,7 @@
   const joinC = arr => arr.filter(Boolean).join(", ");
   const srcLabel = s => {
     if (!s) return ""; if (s === "엔카 스크린샷") return t("screenshotSrc");
+    if (s.startsWith("망고카 스크린샷")) return t("mangoShot");
     const m = /^망고카 (\d+)/.exec(s);
     return m ? t("mangoName") + " " + m[1].slice(-4) : s;
   };
