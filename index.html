@@ -31,6 +31,9 @@
   .kpi{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:0 0 20px;font-size:14px}
   .kpi b{font-variant-numeric:tabular-nums}
   .kpi .small{font-size:12px}
+  .topr{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 10px}
+  .engine{background:var(--accent);color:var(--accent-ink);border-radius:var(--r);padding:7px 13px;font-size:13px;font-weight:650;line-height:1.4;text-decoration:none;white-space:nowrap}
+  .engine:hover{opacity:.88}
   .lang{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
   .lang button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:650;padding:6px 11px;cursor:pointer}
   .lang button+button{border-left:1px solid var(--line)}
@@ -128,7 +131,7 @@
   .linkbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
   .linkbtn:hover{border-color:var(--accent);color:var(--accent)}
   .linkbtn[aria-expanded=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-  @media (max-width:700px){h1{font-size:21px}.route{grid-template-columns:1fr}.route .edit{grid-column:1;grid-row:auto;justify-self:start}.filters .count{margin-left:0;width:100%}}
+  @media (max-width:700px){h1{font-size:21px}header.top{grid-template-columns:1fr}.topr{justify-content:flex-start}.route{grid-template-columns:1fr}.route .edit{grid-column:1;grid-row:auto;justify-self:start}.filters .count{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -138,8 +141,11 @@
       <h1 data-i18n="title"></h1>
       <p class="sub" data-i18n="subtitle"></p>
     </div>
+    <div class="topr">
+    <a class="engine" href="https://claude.ai/artifact/S3nW1weYA7wTQ2rvhGzuT8" target="_blank" rel="noopener noreferrer" data-i18n="openEngine"></a>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="en" aria-pressed="true">EN</button><button data-lang="ko" aria-pressed="false">KO</button><button data-lang="de" aria-pressed="false">DE</button>
+    </div>
     </div>
     <div class="route" id="route" aria-live="polite"></div>
   </header>
@@ -287,6 +293,7 @@
   // ---------- i18n ----------
   const I18N = {
     en: {
+      openEngine: "Upload screenshots ↗",
       title: "Korea → Germany import margins",
       subtitle: "Compare Korean listings (Encar, Mangocar) with mobile.de and see what's left when selling to German dealers.",
       kpi: "{pos} of {all} Mangocar cars ({pct}) leave a margin of €2,000 or more",
@@ -349,6 +356,7 @@
       body_sedan: "Sedan", body_coupe: "Coupé", body_cabrio: "Convertible", body_suv: "SUV", body_wagon: "Estate", body_hatchback: "Hatchback", body_van: "Van", body_other: "Other"
     },
     ko: {
+      openEngine: "스크린샷 업로드 ↗",
       title: "한국→독일 매입 마진",
       subtitle: "한국 매물(엔카, 망고카)을 mobile.de와 비교해 독일 딜러에게 팔 때 남는 마진을 계산해요.",
       kpi: "망고카 재고 {all}대 중 {pos}대({pct})가 마진 €2,000 이상 남아요",
@@ -411,6 +419,7 @@
       body_sedan: "세단", body_coupe: "쿠페", body_cabrio: "컨버터블", body_suv: "SUV", body_wagon: "왜건", body_hatchback: "해치백", body_van: "밴", body_other: "기타"
     },
     de: {
+      openEngine: "Screenshots hochladen ↗",
       title: "Importmargen Korea → Deutschland",
       subtitle: "Koreanische Angebote (Encar, Mangocar) mit mobile.de vergleichen und sehen, was beim Verkauf an deutsche Händler übrig bleibt.",
       kpi: "{pos} von {all} Mangocar-Fahrzeugen ({pct}) bringen €2,000 Marge oder mehr",
