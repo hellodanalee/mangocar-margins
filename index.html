@@ -46,6 +46,7 @@
   .tab:hover{color:var(--ink)}
   .tab[aria-selected=true]{color:var(--ink);border-color:var(--accent);font-weight:650}
   .tab .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--chip);font-size:12px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tab .n[title]{cursor:help}
   .tab[aria-selected=true] .n{background:var(--accent);color:var(--accent-ink)}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
   section[hidden]{display:none}
@@ -339,7 +340,7 @@
       f3: "Margin = net − landed cost, rounded to €100",
       f4: "Mangocar prices are converted with the USD rate and rounded to ₩10,000",
       f5: "Matching: same make, model, body and fuel, same year, mileage within ±30%; the closest mileage wins",
-      staticNote: "Matches as of {date}. Bookmarks are saved in this browser only.",
+      nMarketTitle: "{n} models compared with real screenshots", staticNote: "Matches as of {date}. Bookmarks are saved in this browser only.",
       rcKr: "Korea price", rcFees: "fees", rcShip: "shipping", rcDuty: "duty", rcTuv: "TÜV, transport", rcLanded: "Landed cost", rcVs: "vs", rcDe: "mobile.de price", rcVat: "VAT", rcTrim: "trim", rcNego: "negotiation", rcEdit: "Edit in Settings",
       fuel_petrol: "Petrol", fuel_diesel: "Diesel", fuel_hybrid: "Hybrid", fuel_electric: "Electric",
       body_sedan: "Sedan", body_coupe: "Coupé", body_cabrio: "Convertible", body_suv: "SUV", body_wagon: "Estate", body_hatchback: "Hatchback", body_van: "Van", body_other: "Other"
@@ -401,7 +402,7 @@
       f3: "마진 = net − 독일 도착가, 백 유로 단위 반올림",
       f4: "망고카 가격은 USD 환율로 바꾸고 만 원 단위로 반올림해요",
       f5: "매칭 = 같은 제조사·모델·차체·연료, 같은 연식, 주행거리 ±30% 중 가장 가까운 매물",
-      staticNote: "{date} 기준 비교 결과예요. 북마크는 이 브라우저에만 저장돼요.",
+      nMarketTitle: "스크린샷으로 실제 비교한 모델 {n}개", staticNote: "{date} 기준 비교 결과예요. 북마크는 이 브라우저에만 저장돼요.",
       rcKr: "한국 가격", rcFees: "매도비", rcShip: "배값", rcDuty: "관세", rcTuv: "TÜV·운송", rcLanded: "독일 도착가", rcVs: "비교", rcDe: "mobile.de 가격", rcVat: "부가세", rcTrim: "트림 보정", rcNego: "네고", rcEdit: "설정에서 바꾸기",
       fuel_petrol: "가솔린", fuel_diesel: "디젤", fuel_hybrid: "하이브리드", fuel_electric: "전기",
       body_sedan: "세단", body_coupe: "쿠페", body_cabrio: "컨버터블", body_suv: "SUV", body_wagon: "왜건", body_hatchback: "해치백", body_van: "밴", body_other: "기타"
@@ -463,7 +464,7 @@
       f3: "Marge = netto − Ankunftspreis, auf €100 gerundet",
       f4: "Mangocar-Preise werden mit dem USD-Kurs umgerechnet und auf ₩10,000 gerundet",
       f5: "Abgleich: gleiche Marke, gleiches Modell, gleiche Karosserie und gleicher Kraftstoff, gleiches Baujahr, Laufleistung ±30 %; die nächste Laufleistung gewinnt",
-      staticNote: "Vergleiche, Stand {date}. Die Merkliste wird nur in diesem Browser gespeichert.",
+      nMarketTitle: "{n} Modelle mit echten Screenshots verglichen", staticNote: "Vergleiche, Stand {date}. Die Merkliste wird nur in diesem Browser gespeichert.",
       rcKr: "Preis Korea", rcFees: "Gebühren", rcShip: "Fracht", rcDuty: "Zoll", rcTuv: "TÜV, Transport", rcLanded: "Ankunftspreis", rcVs: "gegen", rcDe: "mobile.de-Preis", rcVat: "MwSt.", rcTrim: "Ausstattung", rcNego: "Verhandlung", rcEdit: "In Einstellungen ändern",
       fuel_petrol: "Benzin", fuel_diesel: "Diesel", fuel_hybrid: "Hybrid", fuel_electric: "Elektro",
       body_sedan: "Limousine", body_coupe: "Coupé", body_cabrio: "Cabrio", body_suv: "SUV", body_wagon: "Kombi", body_hatchback: "Schrägheck", body_van: "Van", body_other: "Sonstige"
@@ -903,7 +904,10 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
     $("#mk-bm-n").textContent = all.filter(x => bookmarks.has(bmKey(x))).length;
     const filtered = mk.band || mk.make || mk.actual || mk.bm || q;
     if (!filtered) rows = rows.slice(0, 100).concat(rows.slice(100).filter(x => x.real.length));
-    $("#n-market").textContent = all.filter(x => x.real.length).length;
+    const nReal = all.filter(x => x.real.length).length;
+    $("#n-market").textContent = nReal;
+    $("#n-market").title = t("nMarketTitle", { n: nReal });
+    $("#n-market").setAttribute("aria-label", t("nMarketTitle", { n: nReal }));
     $("#mk-count").textContent = filtered ? t("groups", { n: fmt(total) }) : t("topGroups", { n: fmt(total) });
     if (!rows.length) { tbody.append(el("tr", {}, [el("td", { colspan: 11, class: "empty", text: t("noModels") })])); return; }
     for (const x of rows) {
