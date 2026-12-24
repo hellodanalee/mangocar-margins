@@ -87,6 +87,13 @@
   .small{color:var(--muted);font-size:12px}
   .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:4px}
   .del:hover{color:var(--plus);background:var(--plus-soft)}
+  td.seller{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+  .rate{display:inline-block;padding:1px 8px;border-radius:9px;font-size:11px;font-weight:650;white-space:nowrap}
+  .rate.r5{background:light-dark(#d6f0dd,#16402a);color:light-dark(#0d6b2e,#7fe0a0)}
+  .rate.r4{background:light-dark(#e6f5e9,#1b3524);color:light-dark(#2f7d46,#9bd8ae)}
+  .rate.r3{background:var(--chip);color:var(--muted)}
+  .rate.r2{background:light-dark(#fdecd9,#47300f);color:light-dark(#9a5300,#ffc27a)}
+  .rate.r1{background:light-dark(#fbe0dc,#4a1c16);color:light-dark(#a3301f,#ff9d8f)}
   td.flag{font-size:18px;line-height:1;text-align:center}
   .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px}
   .params label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
@@ -202,6 +209,7 @@
         <th class="num">net</th>
         <th data-k="krSrc" class="sort" data-i18n="colKrSrc"></th>
         <th data-k="deSrc" class="sort" data-i18n="colDeSeller"></th>
+        <th data-k="rating" class="sort" data-i18n="colRating"></th>
         <th data-i18n="colNote"></th>
         <th class="owner-only"></th>
       </tr></thead>
@@ -301,7 +309,7 @@
       dupInfo: "Repeated Korean cars: {kr}. Repeated mobile.de cars: {de}. Click a yellow tag to see only that car.",
       repeat: "Repeat {n}", repeatKrTitle: "This Korean car was compared {n} times", repeatDeTitle: "This mobile.de car was compared {n} times",
       colDate: "Date", colKrCar: "Korean car", colKrPrice: "Korea price", colDeCar: "mobile.de car", colPrice: "Price",
-      colKrSrc: "Korean source", colDeSeller: "mobile.de seller", colNote: "Note",
+      colKrSrc: "Korean source", colDeSeller: "mobile.de seller", colNote: "Note", colRating: "mobile.de rating",
       noResults: "No matches yet. Upload screenshots to create the first one.", loading: "Loading…",
       notConnected: "Not connected to the data yet. Check that you're signed in to Claude.", signIn: "Sign in to Claude to see matches.", loadFail: "Couldn't load matches. Reload the page.",
       delResult: "Delete this match", delFail: "Couldn't delete: {e}", del: "Delete",
@@ -363,7 +371,7 @@
       dupInfo: "한국 차 중복 {kr}건, mobile.de 차 중복 {de}건. 노란 표시를 누르면 그 차만 모아 봐요.",
       repeat: "중복 {n}", repeatKrTitle: "이 한국 차가 {n}번 비교됐어요", repeatDeTitle: "이 mobile.de 차가 {n}번 비교됐어요",
       colDate: "조회일", colKrCar: "한국 차량", colKrPrice: "한국 가격", colDeCar: "mobile.de 차량", colPrice: "판매가",
-      colKrSrc: "한국 출처", colDeSeller: "mobile.de 판매자", colNote: "메모",
+      colKrSrc: "한국 출처", colDeSeller: "mobile.de 판매자", colNote: "메모", colRating: "mobile.de 평가",
       noResults: "아직 비교 결과가 없어요. 스크린샷을 올려서 시작하세요.", loading: "불러오는 중…",
       notConnected: "데이터에 아직 연결되지 않았어요. Claude 로그인 상태를 확인해 주세요.", signIn: "Claude에 로그인하면 비교 결과를 볼 수 있어요.", loadFail: "비교 결과를 불러오지 못했어요. 페이지를 새로 고쳐 주세요.",
       delResult: "이 비교 삭제", delFail: "삭제하지 못했어요: {e}", del: "삭제",
@@ -425,7 +433,7 @@
       dupInfo: "Doppelte Korea-Fahrzeuge: {kr}. Doppelte mobile.de-Fahrzeuge: {de}. Gelbes Etikett anklicken, um nur dieses Fahrzeug zu sehen.",
       repeat: "Doppelt {n}", repeatKrTitle: "Dieses Korea-Fahrzeug wurde {n}-mal verglichen", repeatDeTitle: "Dieses mobile.de-Fahrzeug wurde {n}-mal verglichen",
       colDate: "Datum", colKrCar: "Korea-Fahrzeug", colKrPrice: "Preis Korea", colDeCar: "mobile.de-Fahrzeug", colPrice: "Preis",
-      colKrSrc: "Quelle Korea", colDeSeller: "mobile.de-Händler", colNote: "Notiz",
+      colKrSrc: "Quelle Korea", colDeSeller: "mobile.de-Händler", colNote: "Notiz", colRating: "mobile.de-Bewertung",
       noResults: "Noch keine Vergleiche. Screenshots hochladen, um den ersten zu erstellen.", loading: "Wird geladen…",
       notConnected: "Noch nicht mit den Daten verbunden. Prüfen, ob du bei Claude angemeldet bist.", signIn: "Bei Claude anmelden, um die Vergleiche zu sehen.", loadFail: "Vergleiche konnten nicht geladen werden. Seite neu laden.",
       delResult: "Diesen Vergleich löschen", delFail: "Löschen fehlgeschlagen: {e}", del: "Löschen",
@@ -507,6 +515,10 @@
     const m = /^망고카 (\d+)/.exec(s);
     return m ? t("mangoName") + " " + m[1].slice(-4) : s;
   };
+  const RATINGS = { "sehr guter": ["Sehr guter", 5, "r5"], "guter": ["Guter", 4, "r4"], "fairer": ["Fairer", 3, "r3"], "erhöhter": ["Erhöhter", 2, "r2"], "hoher": ["Hoher", 1, "r1"] };
+  const ratingOf = s => s ? RATINGS[String(s).toLowerCase().replace(/\s*preis\s*$/, "").trim()] || null : null;
+  const ratingRank = s => ratingOf(s)?.[1] ?? 0;
+  const ratingBadge = s => { const r = ratingOf(s); if (!r) return s ? String(s).replace(/\s*Preis\s*$/i, "") : ""; return el("span", { class: "rate " + r[2], text: r[0], title: r[0] + " Preis" }); };
   const memoText = m => (typeof m === "string" && m.startsWith("@")) ? t("memo_" + m.slice(1)) : (m || "");
 
   // ---------- tabs ----------
@@ -530,7 +542,7 @@
     const mode = $("#dup-mode").value;
     const groupKeyOf = mode === "kr" ? dupKey : deKey;
     let rows = (mode === "kr" ? krDup : mode === "de" ? deDup : results).map(r => ({ r, dk: groupKeyOf(r), dn: cnt.get(dupKey(r)), en: dcnt.get(deKey(r)), dek: deKey(r), krk: dupKey(r),
-      margin: marginOf(r), krName: carName(r.kr || {}), krYear: r.kr?.year ?? 0, krKm: r.kr?.km ?? 0, krSrc: (r.kr?.source || "") + " " + dupKey(r), deSrc: [r.de?.seller, r.de?.eur, deKey(r)].join(" "), createdAt: r.createdAt || "" }));
+      margin: marginOf(r), krName: carName(r.kr || {}), krYear: r.kr?.year ?? 0, krKm: r.kr?.km ?? 0, krSrc: (r.kr?.source || "") + " " + dupKey(r), deSrc: [r.de?.seller, r.de?.eur, deKey(r)].join(" "), rating: ratingRank(r.de?.rating), createdAt: r.createdAt || "" }));
     if (focusKey) rows = rows.filter(x => x.krk === focusKey || x.dek === focusKey);
     const grouped = !!mode && sortKey !== "krSrc" && sortKey !== "deSrc";
     if (grouped) rows.sort((a, b) => a.dk.localeCompare(b.dk) || (b.margin ?? -1e9) - (a.margin ?? -1e9));
@@ -540,7 +552,7 @@
       const c = typeof x === "string" ? x.localeCompare(y) : x - y;
       return sortDir === "asc" ? c : -c;
     });
-    if (!rows.length) { tbody.append(el("tr", {}, [el("td", { colspan: 16, class: "empty", text: t("noResults") })])); return; }
+    if (!rows.length) { tbody.append(el("tr", {}, [el("td", { colspan: 17, class: "empty", text: t("noResults") })])); return; }
     const tag = (n, title, key) => { const b = el("button", { class: "badge dup", title: t(title, { n }), text: t("repeat", { n }) }); b.onclick = () => { focusKey = key; renderResults(); }; return b; };
     let prevK = null;
     for (const { r, margin, dn, en, dk, krk, dek } of rows) {
@@ -550,7 +562,8 @@
       const srcText = srcLabel(k.source) || k.seller || "";
       if (u) src.append(el("a", { href: u, target: "_blank", rel: "noopener", text: srcText || t("link"), title: k.source || "" })); else src.textContent = srcText;
       if (dn > 1) src.append(" ", tag(dn, "repeatKrTitle", krk));
-      const deTxt = joinC([d.seller, d.location, d.rating]); const deTd = el("td", { class: "wrapc", text: deTxt, title: deTxt });
+      const deTd = el("td", { class: "seller", text: d.seller || "–", title: joinC([d.seller, d.location]) });
+      const rTd = el("td", {}, [ratingBadge(d.rating)]);
       if (en > 1) deTd.append(" ", tag(en, "repeatDeTitle", dek));
       const tr = el("tr", {}, [
         el("td", { text: day(r.createdAt) }), el("td", { class: "mcell " + mcls(margin), text: signEur(margin) }),
@@ -558,7 +571,7 @@
         el("td", { class: "num", text: "₩" + krw(k.krw) }), el("td", { class: "num", text: eur(landed(k.krw)) }),
         el("td", { class: "grp", text: carName(d) }), el("td", { class: "num", text: d.year ?? "" }), el("td", { class: "num", text: fmt(d.km) }),
         el("td", { class: "num", text: eur(d.eur) }), el("td", { class: "num", text: eur(net(d.eur)) }),
-        src, deTd, el("td", { class: "wrapc", text: memoText(r.memo), title: memoText(r.memo) })
+        src, deTd, rTd, el("td", { class: "wrapc", text: memoText(r.memo), title: memoText(r.memo) })
       ]);
       const act = el("td", { class: "owner-only" });
       if (canWrite) { const b = el("button", { class: "del", title: t("delResult"), "aria-label": t("delResult"), text: "✕" }); b.onclick = () => delResult(r); act.append(b); }
@@ -588,7 +601,7 @@
         el("td", { text: carName(l) }), el("td", { text: tb(l.body) }), el("td", { text: tf(l.fuel) }),
         el("td", { class: "num", text: l.year ?? "" }), el("td", { class: "num", text: fmt(l.km) }),
         el("td", { class: "num", text: l.side === "kr" ? "₩" + krw(l.krw) : eur(l.eur) }),
-        el("td", { class: "wrapc", text: joinC([l.seller, l.location, l.rating]) }),
+        el("td", { class: "wrapc", title: joinC([l.seller, l.location]) }, [joinC([l.seller, l.location]), l.rating ? " " : "", ratingBadge(l.rating)]),
         el("td", { class: "wrapc", text: l.title || "" })
       ]);
       const act = el("td", { class: "owner-only" });
@@ -929,9 +942,9 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
         const srcText = srcLabel(k.source);
         if (u) src.append(el("a", { href: u, target: "_blank", rel: "noopener", text: srcText || t("link"), title: k.source || "" })); else src.textContent = srcText;
         return el("tr", {}, [el("td", { class: mcls(m), text: signEur(m) }), el("td", { class: "num", text: fmt(k.km) }), el("td", { class: "num", text: "₩" + krw(k.krw) }), el("td", { class: "num", text: eur(landed(k.krw)) }),
-          el("td", { class: "num", text: fmt(d.km) }), el("td", { class: "num", text: eur(d.eur) }), el("td", { class: "num", text: eur(net(d.eur)) }), src, el("td", { text: joinC([d.seller, d.location]) })]);
+          el("td", { class: "num", text: fmt(d.km) }), el("td", { class: "num", text: eur(d.eur) }), el("td", { class: "num", text: eur(net(d.eur)) }), src, el("td", { class: "seller", text: d.seller || "–", title: joinC([d.seller, d.location]) }), el("td", {}, [ratingBadge(d.rating)])]);
       });
-      td.append(innerTable([[t("cMargin"), "num"], [t("cKrKm"), "num"], [t("cKrPrice"), "num"], [t("cLanded"), "num"], [t("cDeKm"), "num"], [t("cPrice"), "num"], ["net", "num"], [t("cKrSrc")], [t("cDeSeller")]], rs));
+      td.append(innerTable([[t("cMargin"), "num"], [t("cKrKm"), "num"], [t("cKrPrice"), "num"], [t("cLanded"), "num"], [t("cDeKm"), "num"], [t("cPrice"), "num"], ["net", "num"], [t("cKrSrc")], [t("cDeSeller")], [t("colRating")]], rs));
     }
     if (x.cars.length) {
       td.append(el("div", { class: "subh", text: t("subStock", { n: x.cars.length }) }));
