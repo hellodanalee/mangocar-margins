@@ -27,7 +27,7 @@
   .route .res{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-weight:650}
   .route .off{text-decoration:line-through;opacity:.5}
   .route .seg+.seg{padding-top:8px;border-top:1px dashed var(--line)}
-  .route .edit{grid-column:2;grid-row:1/3;align-self:center;border:1px solid var(--line);background:var(--card);border-radius:6px;color:var(--accent);font:inherit;font-size:12px;cursor:pointer;padding:5px 10px}
+  .route .edit{grid-column:2;grid-row:1/4;align-self:center;border:1px solid var(--line);background:var(--card);border-radius:6px;color:var(--accent);font:inherit;font-size:12px;cursor:pointer;padding:5px 10px}
   .kpi{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:0 0 20px;font-size:14px}
   .kpi b{font-variant-numeric:tabular-nums}
   .kpi .small{font-size:12px}
@@ -285,7 +285,7 @@
       <div class="params" id="params"></div>
       <div class="actions owner-only"><button class="btn primary" id="save-params" disabled data-i18n="save"></button><span class="status" id="params-status"></span></div>
       <ul class="formula">
-        <li data-i18n="f1"></li><li data-i18n="f2"></li><li data-i18n="f3"></li><li data-i18n="f4"></li><li data-i18n="f5"></li>
+        <li data-i18n="f1"></li><li data-i18n="f1m"></li><li data-i18n="f2"></li><li data-i18n="f3"></li><li data-i18n="f4"></li><li data-i18n="f5"></li>
       </ul>
     </div>
   </section>
@@ -356,17 +356,18 @@
       poolIntro: "Listings without a match yet: same make, model, body and year, mileage within ±30%. When matching screenshots arrive, they move to Matches automatically.",
       noPool: "No unmatched listings.",
       rematch: "Match again", rematched: "Moved {n} to Matches.", noNew: "No new matches.", rematchFail: "Couldn't match again.",
-      p_eurKrw: "Exchange rate: 1 EUR = KRW", p_usdKrw: "Exchange rate: 1 USD = KRW (Mangocar prices)", p_fees: "Seller + domestic fees (KRW)",
+      p_eurKrw: "Exchange rate: 1 EUR = KRW", p_usdKrw: "Exchange rate: 1 USD = KRW (Mangocar prices)", p_fees: "Seller + domestic fees (KRW), Encar only",
       p_ship: "Shipping (EUR)", p_duty: "Duty (%) on car + shipping", p_tuv: "TÜV + transport in Germany (EUR)", p_nego: "Negotiation (EUR)",
       p_vat: "German VAT (%)", p_trim: "Trim adjustment (%) off mobile.de prices",
       save: "Save", saved: "Saved.", checkNums: "Check the numbers.", saveFail: "Couldn't save.", bmFail: "Couldn't save the bookmark.",
-      f1: "Landed cost = ((Korea price + fees) ÷ EUR rate + shipping) × (1 + duty) + TÜV and transport",
+      f1: "Encar landed cost = ((price + fees) ÷ EUR rate + shipping) × (1 + duty) + TÜV and transport",
+      f1m: "Mangocar landed cost = (price ÷ EUR rate + shipping) × (1 + duty) + TÜV and transport; the price already includes the fees",
       f2: "mobile.de net = price ÷ (1 + VAT) × (1 − trim adjustment, when on) − negotiation",
       f3: "Margin = net − landed cost, rounded to €100",
       f4: "Mangocar prices are converted with the USD rate and rounded to ₩10,000",
       f5: "Matching: same make, model, body and fuel, same year, mileage within ±30%; the closest mileage wins",
       nMarketTitle: "{n} models compared with real screenshots", staticNote: "Matches as of {date}. Bookmarks are saved in this browser only.",
-      rcKr: "Korea price", rcFees: "fees", rcShip: "shipping", rcDuty: "duty", rcTuv: "TÜV, transport", rcLanded: "Landed cost", rcVs: "vs", rcDe: "mobile.de price", rcVat: "VAT", rcTrim: "trim", rcNego: "negotiation", rcEdit: "Edit in Settings",
+      rcEncar: "Encar price", rcMango: "Mangocar price", rcFees: "fees", rcShip: "shipping", rcDuty: "duty", rcTuv: "TÜV, transport", rcLanded: "Landed cost", rcVs: "vs", rcDe: "mobile.de price", rcVat: "VAT", rcTrim: "trim", rcNego: "negotiation", rcEdit: "Edit in Settings",
       fuel_petrol: "Petrol", fuel_diesel: "Diesel", fuel_hybrid: "Hybrid", fuel_electric: "Electric",
       body_sedan: "Sedan", body_coupe: "Coupé", body_cabrio: "Convertible", body_suv: "SUV", body_wagon: "Estate", body_hatchback: "Hatchback", body_van: "Van", body_other: "Other"
     },
@@ -418,17 +419,18 @@
       poolIntro: "같은 제조사·모델·차체·연식이고 주행거리 ±30% 안의 짝이 아직 없는 매물이에요. 맞는 스크린샷이 들어오면 자동으로 비교로 옮겨져요.",
       noPool: "대기 중인 매물이 없어요.",
       rematch: "다시 매칭", rematched: "{n}건을 비교로 옮겼어요.", noNew: "새로 맞는 짝이 없어요.", rematchFail: "다시 매칭하지 못했어요.",
-      p_eurKrw: "환율: 1 EUR = KRW", p_usdKrw: "환율: 1 USD = KRW (망고카 가격용)", p_fees: "매도비 + 국내처리비 (KRW)",
+      p_eurKrw: "환율: 1 EUR = KRW", p_usdKrw: "환율: 1 USD = KRW (망고카 가격용)", p_fees: "매도비 + 국내처리비 (KRW), 엔카만",
       p_ship: "배값 (EUR)", p_duty: "관세율 (%) · 차값+배값에 부과", p_tuv: "TÜV + 독일 내 운송비 (EUR)", p_nego: "네고비 (EUR)",
       p_vat: "독일 부가세 (%)", p_trim: "트림 보정 (%) · mobile.de 가격에서 빼기",
       save: "저장", saved: "저장했어요.", checkNums: "숫자를 확인해 주세요.", saveFail: "저장하지 못했어요.", bmFail: "북마크를 저장하지 못했어요.",
-      f1: "독일 도착가 = ((한국 가격 + 매도비·국내처리비) ÷ EUR 환율 + 배값) × (1 + 관세율) + TÜV·운송비",
+      f1: "엔카 도착가 = ((가격 + 매도비·국내처리비) ÷ EUR 환율 + 배값) × (1 + 관세율) + TÜV·운송비",
+      f1m: "망고카 도착가 = (가격 ÷ EUR 환율 + 배값) × (1 + 관세율) + TÜV·운송비. 매도비·국내처리비는 가격에 이미 들어 있어요",
       f2: "mobile.de net = 판매가 ÷ (1 + 부가세) × (1 − 트림 보정, 켰을 때) − 네고비",
       f3: "마진 = net − 독일 도착가, 백 유로 단위 반올림",
       f4: "망고카 가격은 USD 환율로 바꾸고 만 원 단위로 반올림해요",
       f5: "매칭 = 같은 제조사·모델·차체·연료, 같은 연식, 주행거리 ±30% 중 가장 가까운 매물",
       nMarketTitle: "스크린샷으로 실제 비교한 모델 {n}개", staticNote: "{date} 기준 비교 결과예요. 북마크는 이 브라우저에만 저장돼요.",
-      rcKr: "한국 가격", rcFees: "매도비", rcShip: "배값", rcDuty: "관세", rcTuv: "TÜV·운송", rcLanded: "독일 도착가", rcVs: "비교", rcDe: "mobile.de 가격", rcVat: "부가세", rcTrim: "트림 보정", rcNego: "네고", rcEdit: "설정에서 바꾸기",
+      rcEncar: "엔카 가격", rcMango: "망고카 가격", rcFees: "매도비", rcShip: "배값", rcDuty: "관세", rcTuv: "TÜV·운송", rcLanded: "독일 도착가", rcVs: "비교", rcDe: "mobile.de 가격", rcVat: "부가세", rcTrim: "트림 보정", rcNego: "네고", rcEdit: "설정에서 바꾸기",
       fuel_petrol: "가솔린", fuel_diesel: "디젤", fuel_hybrid: "하이브리드", fuel_electric: "전기",
       body_sedan: "세단", body_coupe: "쿠페", body_cabrio: "컨버터블", body_suv: "SUV", body_wagon: "왜건", body_hatchback: "해치백", body_van: "밴", body_other: "기타"
     },
@@ -480,17 +482,18 @@
       poolIntro: "Angebote ohne Gegenstück: gleiche Marke, gleiches Modell, gleiche Karosserie und gleiches Baujahr, Laufleistung ±30 %. Sobald passende Screenshots kommen, wandern sie automatisch zu den Vergleichen.",
       noPool: "Keine offenen Angebote.",
       rematch: "Erneut abgleichen", rematched: "{n} zu den Vergleichen verschoben.", noNew: "Keine neuen Treffer.", rematchFail: "Erneuter Abgleich fehlgeschlagen.",
-      p_eurKrw: "Wechselkurs: 1 EUR = KRW", p_usdKrw: "Wechselkurs: 1 USD = KRW (Mangocar-Preise)", p_fees: "Verkäufer- und Inlandsgebühren (KRW)",
+      p_eurKrw: "Wechselkurs: 1 EUR = KRW", p_usdKrw: "Wechselkurs: 1 USD = KRW (Mangocar-Preise)", p_fees: "Verkäufer- und Inlandsgebühren (KRW), nur Encar",
       p_ship: "Seefracht (EUR)", p_duty: "Zoll (%) auf Fahrzeug + Fracht", p_tuv: "TÜV + Transport in Deutschland (EUR)", p_nego: "Verhandlung (EUR)",
       p_vat: "Deutsche MwSt. (%)", p_trim: "Ausstattungsabschlag (%) auf mobile.de-Preise",
       save: "Speichern", saved: "Gespeichert.", checkNums: "Bitte die Zahlen prüfen.", saveFail: "Speichern fehlgeschlagen.", bmFail: "Merken fehlgeschlagen.",
-      f1: "Ankunftspreis = ((Preis Korea + Gebühren) ÷ EUR-Kurs + Fracht) × (1 + Zoll) + TÜV und Transport",
+      f1: "Encar-Ankunftspreis = ((Preis + Gebühren) ÷ EUR-Kurs + Fracht) × (1 + Zoll) + TÜV und Transport",
+      f1m: "Mangocar-Ankunftspreis = (Preis ÷ EUR-Kurs + Fracht) × (1 + Zoll) + TÜV und Transport; die Gebühren sind im Preis schon enthalten",
       f2: "mobile.de netto = Preis ÷ (1 + MwSt.) × (1 − Ausstattungsabschlag, wenn an) − Verhandlung",
       f3: "Marge = netto − Ankunftspreis, auf €100 gerundet",
       f4: "Mangocar-Preise werden mit dem USD-Kurs umgerechnet und auf ₩10,000 gerundet",
       f5: "Abgleich: gleiche Marke, gleiches Modell, gleiche Karosserie und gleicher Kraftstoff, gleiches Baujahr, Laufleistung ±30 %; die nächste Laufleistung gewinnt",
       nMarketTitle: "{n} Modelle mit echten Screenshots verglichen", staticNote: "Vergleiche, Stand {date}. Die Merkliste wird nur in diesem Browser gespeichert.",
-      rcKr: "Preis Korea", rcFees: "Gebühren", rcShip: "Fracht", rcDuty: "Zoll", rcTuv: "TÜV, Transport", rcLanded: "Ankunftspreis", rcVs: "gegen", rcDe: "mobile.de-Preis", rcVat: "MwSt.", rcTrim: "Ausstattung", rcNego: "Verhandlung", rcEdit: "In Einstellungen ändern",
+      rcEncar: "Encar-Preis", rcMango: "Mangocar-Preis", rcFees: "Gebühren", rcShip: "Fracht", rcDuty: "Zoll", rcTuv: "TÜV, Transport", rcLanded: "Ankunftspreis", rcVs: "gegen", rcDe: "mobile.de-Preis", rcVat: "MwSt.", rcTrim: "Ausstattung", rcNego: "Verhandlung", rcEdit: "In Einstellungen ändern",
       fuel_petrol: "Benzin", fuel_diesel: "Diesel", fuel_hybrid: "Hybrid", fuel_electric: "Elektro",
       body_sedan: "Limousine", body_coupe: "Coupé", body_cabrio: "Cabrio", body_suv: "SUV", body_wagon: "Kombi", body_hatchback: "Schrägheck", body_van: "Van", body_other: "Sonstige"
     }
@@ -526,9 +529,12 @@
   const krw = n => (n == null || isNaN(n)) ? "–" : fmt(Math.round(n / 10000) * 10000);
   let trimOn = true;
   try { trimOn = localStorage.getItem("trimOn") !== "0"; } catch {}
-  const landed = k => ((Math.round(k / 10000) * 10000 + P.fees) / P.eurKrw + P.ship) * (1 + P.duty) + P.tuv;
+  // Mangocar prices already include the seller and domestic fees; Encar prices don't.
+  const isMango = k => /^망고카/.test(k?.source || "") || /MGC_/.test(k?.link || "");
+  const landed = (krw, mango) => ((Math.round(krw / 10000) * 10000 + (mango ? 0 : P.fees)) / P.eurKrw + P.ship) * (1 + P.duty) + P.tuv;
+  const landedOf = k => landed(k.krw, isMango(k));
   const net = e => e / (1 + P.vat) * (1 - (trimOn ? (P.trim || 0) : 0)) - P.nego;
-  const marginOf = r => (r.kr?.krw && r.de?.eur) ? Math.round((net(r.de.eur) - landed(r.kr.krw)) / 100) * 100 : null;
+  const marginOf = r => (r.kr?.krw && r.de?.eur) ? Math.round((net(r.de.eur) - landedOf(r.kr)) / 100) * 100 : null;
   const carName = c => [c.make, c.model, c.trim].filter(Boolean).join(" ");
   const day = iso => (iso || "").slice(0, 10);
   const safeUrl = u => (typeof u === "string" && u.startsWith("https://")) ? u : null;
@@ -593,7 +599,7 @@
       const tr = el("tr", {}, [
         el("td", { text: day(r.createdAt) }), el("td", { class: "mcell " + mcls(margin), text: signEur(margin) }),
         el("td", { class: "grp", text: carName(k) }), el("td", { class: "num", text: k.year ?? "" }), el("td", { class: "num", text: fmt(k.km) }),
-        el("td", { class: "num", text: "₩" + krw(k.krw) }), el("td", { class: "num", text: eur(landed(k.krw)) }),
+        el("td", { class: "num", text: "₩" + krw(k.krw) }), el("td", { class: "num", text: eur(landedOf(k)) }),
         el("td", { class: "grp", text: carName(d) }), el("td", { class: "num", text: d.year ?? "" }), el("td", { class: "num", text: fmt(d.km) }),
         el("td", { class: "num", text: eur(d.eur) }), el("td", { class: "num", text: eur(net(d.eur)) }),
         src, deTd, rTd, el("td", { class: "wrapc", text: memoText(r.memo), title: memoText(r.memo) })
@@ -639,7 +645,7 @@
       const note = joinC([tb(l.body), tf(l.fuel), l.title]);
       const tr = el("tr", {}, [
         td("", day(l.createdAt)), td("mcell num", ""),
-        td("grp", krName), td("num", k?.year), td("num", fmt(k?.km)), td("num", k?.krw ? "₩" + krw(k.krw) : ""), td("num", k?.krw ? eur(landed(k.krw)) : ""),
+        td("grp", krName), td("num", k?.year), td("num", fmt(k?.km)), td("num", k?.krw ? "₩" + krw(k.krw) : ""), td("num", k?.krw ? eur(landedOf(k)) : ""),
         td("grp", deName), td("num", d?.year), td("num", fmt(d?.km)), td("num", eur(d?.eur)), td("num", d?.eur ? eur(net(d.eur)) : ""),
         src, el("td", { class: "seller", text: d?.seller || "–", title: d ? joinC([d.seller, d.location]) : "" }),
         el("td", {}, [d ? ratingBadge(d.rating) : "–"]), el("td", { class: "wrapc", text: note, title: note })
@@ -869,7 +875,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
       const make = STOCK.makes[mi], model = STOCK.models[mo], fuel = STOCK.fuels[fi];
       const key = groupKey(make, model, year, fuel);
       const krwv = Math.round(usd * P.usdKrw / 10000) * 10000;
-      const L = landed(krwv), N = net(de);
+      const L = landed(krwv, true), N = net(de);
       let x = g.get(key);
       if (!x) g.set(key, x = { key, make, model, name: make + " " + model, year, fuel, cars: [] });
       x.cars.push({ km: kmK * 1000, usd, krw: krwv, de, comps, code, landed: L, net: N, margin: N - L });
@@ -878,7 +884,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
     for (const r of results) { const m = /MGC_[A-Za-z0-9_]+/.exec(r.kr?.link || ""); if (m) byCode.set(m[0], r); }
     for (const x of g.values()) for (const c of x.cars) {
       const r = byCode.get(c.code); if (!r || !r.de?.eur) continue;
-      c.real = r; c.estMargin = c.margin; c.de = r.de.eur; c.net = net(r.de.eur); c.margin = marginOf(r); c.landed = landed(r.kr.krw);
+      c.real = r; c.estMargin = c.margin; c.de = r.de.eur; c.net = net(r.de.eur); c.margin = marginOf(r); c.landed = landedOf(r.kr);
     }
     const act = new Map();
     for (const r of results) {
@@ -900,7 +906,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
       x.actual = ms.length ? Math.max(...ms) : null;
       if (ms.length) {
         x.margin = round100(median(ms));
-        x.landed = median(x.real.map(r => landed(r.kr.krw)));
+        x.landed = median(x.real.map(r => landedOf(r.kr)));
         x.net = median(x.real.map(r => net(r.de.eur)));
       }
       out.push(x);
@@ -909,7 +915,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
       if (g.has(key)) continue;
       const k = rs[0].kr; const ms = rs.map(marginOf).filter(v => v != null);
       out.push({ key, make: k.make, model: k.model, name: [k.make, k.model].join(" "), year: k.year, fuel: k.fuel ? k.fuel[0].toUpperCase() + k.fuel.slice(1) : "", cars: [], count: 0, comps: null, est: null,
-        margin: ms.length ? round100(median(ms)) : null, landed: median(rs.map(r => landed(r.kr.krw))), net: median(rs.map(r => net(r.de.eur))), real: rs, actual: ms.length ? Math.max(...ms) : null });
+        margin: ms.length ? round100(median(ms)) : null, landed: median(rs.map(r => landedOf(r.kr))), net: median(rs.map(r => net(r.de.eur))), real: rs, actual: ms.length ? Math.max(...ms) : null });
     }
     return out;
   }
@@ -989,7 +995,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
         const src = el("td"); const u = safeUrl(k.link);
         const srcText = srcLabel(k.source);
         if (u) src.append(el("a", { href: u, target: "_blank", rel: "noopener", text: srcText || t("link"), title: k.source || "" })); else src.textContent = srcText;
-        return el("tr", {}, [el("td", { class: mcls(m), text: signEur(m) }), el("td", { class: "num", text: fmt(k.km) }), el("td", { class: "num", text: "₩" + krw(k.krw) }), el("td", { class: "num", text: eur(landed(k.krw)) }),
+        return el("tr", {}, [el("td", { class: mcls(m), text: signEur(m) }), el("td", { class: "num", text: fmt(k.km) }), el("td", { class: "num", text: "₩" + krw(k.krw) }), el("td", { class: "num", text: eur(landedOf(k)) }),
           el("td", { class: "num", text: fmt(d.km) }), el("td", { class: "num", text: eur(d.eur) }), el("td", { class: "num", text: eur(net(d.eur)) }), src, el("td", { class: "seller", text: d.seller || "–", title: joinC([d.seller, d.location]) }), el("td", {}, [ratingBadge(d.rating)])]);
       });
       td.append(innerTable([[t("cMargin"), "num"], [t("cKrKm"), "num"], [t("cKrPrice"), "num"], [t("cLanded"), "num"], [t("cDeKm"), "num"], [t("cPrice"), "num"], ["net", "num"], [t("cKrSrc")], [t("cDeSeller")], [t("colRating")]], rs));
@@ -1026,8 +1032,9 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
     const v = (val, lab, cls) => { const sp = el("span", { class: cls || "" }); sp.append(el("span", { class: "v", text: val })); if (lab) sp.append(el("span", { class: "l", text: lab })); return sp; };
     const seg = kids => el("span", { class: "seg" }, kids);
     const pct = x => +(x * 100).toFixed(2) + "%";
-    box.append(seg([v("🇰🇷", t("rcKr")), op("+"), v("₩" + fmt(P.fees), t("rcFees")), op("÷"), v(fmt(P.eurKrw), "₩/€"), op("+"), v(eur(P.ship), t("rcShip")),
-      op("×"), v((1 + P.duty).toFixed(2), t("rcDuty") + " " + pct(P.duty)), op("+"), v(eur(P.tuv), t("rcTuv")), op("="), el("span", { class: "res", text: t("rcLanded") })]));
+    const krSeg = (label, fees) => seg([v("🇰🇷", t(label)), ...(fees ? [op("+"), v("₩" + fmt(P.fees), t("rcFees"))] : []), op("÷"), v(fmt(P.eurKrw), "₩/€"), op("+"), v(eur(P.ship), t("rcShip")),
+      op("×"), v((1 + P.duty).toFixed(2), t("rcDuty") + " " + pct(P.duty)), op("+"), v(eur(P.tuv), t("rcTuv")), op("="), el("span", { class: "res", text: t("rcLanded") })]);
+    box.append(krSeg("rcEncar", true), krSeg("rcMango", false));
     const trimEl = v("× " + (1 - (P.trim || 0)).toFixed(3).replace(/0+$/, ""), t("rcTrim"), trimOn ? "" : "off");
     box.append(seg([v("🇩🇪", t("rcDe")), op("÷"), v((1 + P.vat).toFixed(2), t("rcVat")), trimEl, op("−"), v(eur(P.nego), t("rcNego")), op("="), el("span", { class: "res", text: "net" })]));
     const ed = el("button", { class: "edit", text: t("rcEdit") });
