@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mango Margins</title>
-<meta name="claude:search" content="Compares Korean used-car listings (Encar, Mangocar) with German mobile.de listings to find the import margin when selling to German dealers. Market tab with Mangocar stock against mobile.de, matches from screenshots read by Claude, unmatched pool and cost settings. English, Korean and German.">
+<meta name="claude:search" content="Compares Korean used-car listings (Encar, Mangocar) with German mobile.de listings to find the import margin when selling to German dealers. Market tab with Mangocar stock against mobile.de, matches from screenshots read by Claude, unmatched pool, a two-way price calculator and cost settings. English, Korean and German.">
 <style>
   :root{color-scheme:light dark;
     --bg:light-dark(#eef1f4,#0e131a); --card:light-dark(#ffffff,#161d27); --ink:light-dark(#0f1b2d,#e6ebf2); --muted:light-dark(#5b6878,#93a0b1);
@@ -109,6 +109,18 @@
   .rate.r2{background:light-dark(#fdecd9,#47300f);color:light-dark(#9a5300,#ffc27a)}
   .rate.r1{background:light-dark(#fbe0dc,#4a1c16);color:light-dark(#a3301f,#ff9d8f)}
   td.flag{font-size:18px;line-height:1;text-align:center}
+  .calc h2{font-size:16px;margin:0 0 12px}
+  .calc label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+  .calc>input{width:100%;font:inherit;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--soft);color:var(--ink)}
+  .calc>input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+  .calc>.small{margin:6px 0 14px;min-height:18px}
+  .calc .big{background:var(--accent-soft);color:var(--accent);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+  .calc .big b{display:block;font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .calc dl{display:grid;grid-template-columns:1fr auto;gap:5px 16px;margin:0;font-size:13px;font-variant-numeric:tabular-nums}
+  .calc dt{color:var(--muted)}.calc dd{margin:0;text-align:right}
+  .calc .sum{border-top:1px solid var(--line);padding-top:6px;color:var(--ink);font-weight:650}
+  .calc-both{margin-top:14px;font-size:15px}.calc-both b{font-size:20px;margin-left:8px}
+  #c-target{width:100px;text-align:right}
   .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px}
   .params label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
   .params input{font:inherit;font-variant-numeric:tabular-nums;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)}
@@ -167,6 +179,7 @@
     <button class="tab" role="tab" data-tab="results" aria-selected="false"><span data-i18n="tabResults"></span> <span class="n" id="n-results">0</span></button>
     <button class="tab" role="tab" data-tab="upload" aria-selected="false" id="tab-upload"><span data-i18n="tabUpload"></span></button>
     <button class="tab" role="tab" data-tab="pool" aria-selected="false"><span data-i18n="tabPool"></span> <span class="n" id="n-pool">0</span></button>
+    <button class="tab" role="tab" data-tab="calculator" aria-selected="false"><span data-i18n="tabCalc"></span></button>
     <button class="tab" role="tab" data-tab="settings" aria-selected="false"><span data-i18n="tabSettings"></span></button>
   </div>
 
@@ -288,6 +301,32 @@
     <div class="actions owner-only"><button class="btn" id="rematch" data-i18n="rematch"></button><span class="status" id="rematch-status"></span></div>
   </section>
 
+  <section id="calculator" hidden>
+    <div class="filters">
+      <span class="small" data-i18n="cSource"></span>
+      <div class="lang" role="group" id="c-src" data-i18n-aria="cSource"><button data-src="encar" data-i18n="cEncar"></button><button data-src="mango" data-i18n="mangoName"></button></div>
+      <label class="small"><span data-i18n="cTarget"></span> <input id="c-target" class="sel" inputmode="numeric" autocomplete="off"></label>
+    </div>
+    <div class="grid2">
+      <div class="card calc">
+        <h2 data-i18n="cKrTitle"></h2>
+        <label for="c-kr" id="c-kr-label"></label>
+        <input id="c-kr" inputmode="numeric" autocomplete="off">
+        <p class="small" id="c-kr-hint"></p>
+        <div id="c-kr-out" aria-live="polite"></div>
+      </div>
+      <div class="card calc">
+        <h2 data-i18n="cDeTitle"></h2>
+        <label for="c-de" data-i18n="cDeLabel"></label>
+        <input id="c-de" inputmode="numeric" autocomplete="off">
+        <p class="small" data-i18n="cDeHint"></p>
+        <div id="c-de-out" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="card calc-both" id="c-both" aria-live="polite" hidden></div>
+    <p class="note" data-i18n="cNote"></p>
+  </section>
+
   <section id="settings" hidden>
     <div class="card">
       <div class="params" id="params"></div>
@@ -317,6 +356,12 @@
   // ---------- i18n ----------
   const I18N = {
     en: {
+      tabCalc: "Calculator", cSource: "Korean source", cEncar: "Encar", cTarget: "Margin to keep (EUR)",
+      cKrTitle: "Korea price → landed cost in Germany", cKrLabelW: "Korea price (KRW)", cKrLabelU: "Mangocar price (USD)", cWonHint: "Numbers under 100,000 count as 만원 (₩10,000): 3,350 = ₩33,500,000",
+      cDeTitle: "mobile.de price → highest Korea price", cDeLabel: "mobile.de price (EUR, incl. VAT)", cDeHint: "The big price on the listing",
+      cMax: "Pay at most this in Korea", cNoMax: "At this price no Korean purchase leaves the margin.", cEurValue: "Price in EUR", cCustoms: "Duty {p}", cNeed: "mobile.de price needed for a {m} margin",
+      cNetVat: "Without VAT", cTrimOff: "Trim adjustment", cKeep: "Margin to keep", cMaxLanded: "Highest landed cost", cBoth: "Margin with both prices",
+      cNote: "Uses the rates and costs in Settings and the trim adjustment switch above. The highest price is rounded down, so the margin is always reached.",
       openEngine: "Upload screenshots ↗",
       title: "Korea → Germany import margins",
       subtitle: "Compare Korean listings (Encar, Mangocar) with mobile.de and see what's left when selling to German dealers.",
@@ -380,6 +425,12 @@
       body_sedan: "Sedan", body_coupe: "Coupé", body_cabrio: "Convertible", body_suv: "SUV", body_wagon: "Estate", body_hatchback: "Hatchback", body_van: "Van", body_other: "Other"
     },
     ko: {
+      tabCalc: "계산기", cSource: "한국 매물", cEncar: "엔카", cTarget: "남길 마진 (EUR)",
+      cKrTitle: "한국 가격 → 독일 도착가", cKrLabelW: "한국 가격 (원)", cKrLabelU: "망고카 가격 (USD)", cWonHint: "10만보다 작은 숫자는 만원으로 계산해요. 3,350 = 3,350만원",
+      cDeTitle: "독일 가격 → 한국 최대 매입가", cDeLabel: "mobile.de 가격 (EUR, 부가세 포함)", cDeHint: "매물에 크게 표시된 판매가",
+      cMax: "한국에서 최대 이 가격까지", cNoMax: "이 판매가로는 마진이 남는 매입가가 없어요.", cEurValue: "유로 환산", cCustoms: "관세 {p}", cNeed: "마진 {m} 남기려면 필요한 mobile.de 가격",
+      cNetVat: "부가세 뺀 가격", cTrimOff: "트림 보정", cKeep: "남길 마진", cMaxLanded: "최대 독일 도착가", cBoth: "두 가격을 함께 넣었을 때 마진",
+      cNote: "설정의 환율·비용과 위쪽 트림 보정 스위치를 그대로 써요. 최대 매입가는 내림해서, 남길 마진이 항상 지켜져요.",
       openEngine: "스크린샷 업로드 ↗",
       title: "한국→독일 매입 마진",
       subtitle: "한국 매물(엔카, 망고카)을 mobile.de와 비교해 독일 딜러에게 팔 때 남는 마진을 계산해요.",
@@ -443,6 +494,12 @@
       body_sedan: "세단", body_coupe: "쿠페", body_cabrio: "컨버터블", body_suv: "SUV", body_wagon: "왜건", body_hatchback: "해치백", body_van: "밴", body_other: "기타"
     },
     de: {
+      tabCalc: "Rechner", cSource: "Koreanische Quelle", cEncar: "Encar", cTarget: "Gewünschte Marge (EUR)",
+      cKrTitle: "Preis Korea → Ankunftspreis", cKrLabelW: "Preis Korea (KRW)", cKrLabelU: "Mangocar-Preis (USD)", cWonHint: "Zahlen unter 100.000 zählen als 만원 (₩10,000): 3,350 = ₩33,500,000",
+      cDeTitle: "mobile.de-Preis → höchster Preis in Korea", cDeLabel: "mobile.de-Preis (EUR, inkl. MwSt.)", cDeHint: "Der große Preis im Inserat",
+      cMax: "In Korea höchstens zahlen", cNoMax: "Bei diesem Preis bleibt bei keinem Einkauf in Korea die Marge.", cEurValue: "Preis in EUR", cCustoms: "Zoll {p}", cNeed: "Nötiger mobile.de-Preis für {m} Marge",
+      cNetVat: "Ohne MwSt.", cTrimOff: "Ausstattungsabschlag", cKeep: "Gewünschte Marge", cMaxLanded: "Höchster Ankunftspreis", cBoth: "Marge mit beiden Preisen",
+      cNote: "Rechnet mit den Kursen und Kosten aus den Einstellungen und dem Ausstattungsabschlag oben. Der Höchstpreis ist abgerundet, die Marge wird also immer erreicht.",
       openEngine: "Screenshots hochladen ↗",
       title: "Importmargen Korea → Deutschland",
       subtitle: "Koreanische Angebote (Encar, Mangocar) mit mobile.de vergleichen und sehen, was beim Verkauf an deutsche Händler übrig bleibt.",
@@ -522,7 +579,7 @@
     document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t(e.dataset.i18n); });
     document.querySelectorAll("[data-i18n-ph]").forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
     document.querySelectorAll("[data-i18n-aria]").forEach(e => { e.setAttribute("aria-label", t(e.dataset.i18nAria)); });
-    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+    document.querySelectorAll(".lang button[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
     const st = $("#calc-status"); if (st && !st.dataset.busy) st.textContent = sample === null && db ? t("noSample") : t("calcHint");
   }
 
@@ -1072,6 +1129,61 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
     box.append(ed);
   }
 
+  // ---------- calculator ----------
+  const calcState = { src: "encar", target: "2000", kr: "", usd: "", de: "" };
+  try { const s = JSON.parse(localStorage.getItem("calculator") || "{}"); for (const k in calcState) if (typeof s[k] === "string") calcState[k] = s[k]; } catch {}
+  const digits = s => String(s).replace(/\D/g, "").slice(0, 11);
+  const commas = s => s === "" ? "" : Number(s).toLocaleString("en-US");
+  const toWon = s => { const n = Number(s); return n < 100000 ? n * 10000 : n; };
+  const usdToWon = u => Math.round(u * P.usdKrw / 10000) * 10000; // as for the Mangocar stock
+  // Highest Korean price whose landed cost is still within maxLanded: KRW for Encar, USD for Mangocar.
+  function maxKorea(maxLanded, mango) {
+    const won = ((maxLanded - P.tuv) / (1 + P.duty) - P.ship) * P.eurKrw - (mango ? 0 : P.fees);
+    const step = mango ? 10 : 10000, cost = v => landed(mango ? usdToWon(v) : v, mango);
+    let v = Math.floor((mango ? won / P.usdKrw : won) / step + 1e-9) * step + step;
+    while (v > 0 && cost(v) > maxLanded + 1e-6) v -= step;
+    return v > 0 ? v : null;
+  }
+  function renderCalc() {
+    const mango = calcState.src === "mango", target = Number(calcState.target || 0), pct = x => +(x * 100).toFixed(2) + "%";
+    document.querySelectorAll("#c-src button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.src === calcState.src)));
+    $("#c-target").value = commas(calcState.target);
+    const raw = mango ? calcState.usd : calcState.kr;
+    $("#c-kr").value = commas(raw); $("#c-de").value = commas(calcState.de);
+    $("#c-kr-label").textContent = t(mango ? "cKrLabelU" : "cKrLabelW");
+    const won = Number(raw) ? (mango ? usdToWon(Number(raw)) : toWon(raw)) : null, de = Number(calcState.de) || null;
+    $("#c-kr-hint").textContent = won ? "= ₩" + fmt(won) : (mango ? "" : t("cWonHint"));
+    const big = (label, value) => el("div", { class: "big" }, [label, el("b", { text: value })]);
+    const list = rows => el("dl", {}, rows.flatMap(([a, b, sum]) => [el("dt", { class: sum ? "sum" : "", text: a }), el("dd", { class: sum ? "sum" : "", text: b })]));
+    const kOut = $("#c-kr-out"), dOut = $("#c-de-out"); kOut.textContent = ""; dOut.textContent = "";
+    if (won) {
+      const total = landed(won, mango), base = (won + (mango ? 0 : P.fees)) / P.eurKrw;
+      const need = Math.ceil((total + target + P.nego) / (1 - (trimOn ? (P.trim || 0) : 0)) * (1 + P.vat));
+      kOut.append(big(t("rcLanded"), eur(total)), list([
+        ...(mango ? [] : [[t("rcFees"), "₩" + fmt(P.fees)]]), [t("cEurValue"), eur(base)], [t("rcShip"), "+ " + eur(P.ship)],
+        [t("cCustoms", { p: pct(P.duty) }), "+ " + eur((base + P.ship) * P.duty)], [t("rcTuv"), "+ " + eur(P.tuv)], [t("rcLanded"), eur(total), 1], [t("cNeed", { m: eur(target) }), eur(need)]]));
+    }
+    if (de) {
+      const n = net(de), exVat = de / (1 + P.vat), max = maxKorea(n - target, mango);
+      dOut.append(max ? big(t("cMax"), mango ? "$" + fmt(max) : "₩" + fmt(max)) : el("div", { class: "big", text: t("cNoMax") }), list([
+        [t("cNetVat"), eur(exVat)], ...(trimOn && P.trim ? [[t("cTrimOff") + " " + pct(P.trim), "− " + eur(exVat * P.trim)]] : []), [t("rcNego"), "− " + eur(P.nego)], ["net", eur(n), 1],
+        [t("cKeep"), "− " + eur(target)], [t("cMaxLanded"), eur(n - target), 1], ...(max && mango ? [["≈ KRW", "₩" + fmt(usdToWon(max))]] : [])]));
+    }
+    const both = $("#c-both"); both.hidden = !(won && de); both.textContent = "";
+    if (won && de) { const m = Math.round((net(de) - landed(won, mango)) / 100) * 100; both.append(t("cBoth"), el("b", { class: m > 0 ? "m-plus" : m < 0 ? "m-minus" : "", text: signEur(m) })); }
+  }
+  const calcSet = (key, value) => { calcState[key] = value; try { localStorage.setItem("calculator", JSON.stringify(calcState)); } catch {} renderCalc(); };
+  document.querySelectorAll("#c-src button").forEach(b => b.onclick = () => calcSet("src", b.dataset.src));
+  for (const [id, key] of [["#c-target", () => "target"], ["#c-kr", () => calcState.src === "mango" ? "usd" : "kr"], ["#c-de", () => "de"]]) {
+    $(id).oninput = e => {
+      // Commas are added while typing; keep the caret behind the same digit.
+      const inp = e.target, before = digits(inp.value.slice(0, inp.selectionStart)).length;
+      calcSet(key(), digits(inp.value));
+      let pos = 0, seen = 0; while (seen < before && pos < inp.value.length) if (/\d/.test(inp.value[pos++])) seen++;
+      inp.setSelectionRange(pos, pos);
+    };
+  }
+
   // ---------- trim toggle + language ----------
   function renderTrim() {
     const b = $("#trim-toggle");
@@ -1080,10 +1192,10 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
   }
   $("#trim-toggle").onclick = () => {
     trimOn = !trimOn; try { localStorage.setItem("trimOn", trimOn ? "1" : "0"); } catch {}
-    renderTrim(); renderRoute(); renderResults(); renderPool(); renderMarket();
+    renderTrim(); renderRoute(); renderCalc(); renderResults(); renderPool(); renderMarket();
   };
-  function renderAll() { applyStatic(); renderBands(); renderTrim(); renderRoute(); renderParams(); renderResults(); renderPool(); renderMarket(); }
-  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  function renderAll() { applyStatic(); renderBands(); renderTrim(); renderRoute(); renderCalc(); renderParams(); renderResults(); renderPool(); renderMarket(); }
+  document.querySelectorAll(".lang button[data-lang]").forEach(b => b.addEventListener("click", () => {
     LANG = b.dataset.lang; try { localStorage.setItem("lang", LANG); } catch {}
     renderAll();
   }));
@@ -1130,7 +1242,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
     if (!db) { clearTimeout(timer); $("#loading-note").textContent = t("signIn"); return; }
     try { canWrite = user ? !!(await user.canEdit()) : false; } catch { canWrite = false; }
     applyRole(); applyStatic();
-    db.doc("config/params").onSnapshot(s => { P = { ...DEFAULTS, ...(s.exists ? s.data() : {}) }; renderParams(); renderTrim(); renderRoute(); renderResults(); renderPool(); renderMarket(); }, () => {});
+    db.doc("config/params").onSnapshot(s => { P = { ...DEFAULTS, ...(s.exists ? s.data() : {}) }; renderParams(); renderTrim(); renderRoute(); renderCalc(); renderResults(); renderPool(); renderMarket(); }, () => {});
     db.collection("results").onSnapshot(s => {
       if (!s.metadata.fromCache) { clearTimeout(timer); $("#loading-note").textContent = ""; }
       results = s.docs.map(d => ({ id: d.id, ...d.data() })); renderResults(); renderMarket();
