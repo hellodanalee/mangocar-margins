@@ -83,7 +83,15 @@
   th.sort.asc::after{content:"↑";opacity:1;color:var(--accent)}
   th.sort.desc::after{content:"↓";opacity:1;color:var(--accent)}
   td.num,th.num{text-align:right}
-  td.wrapc{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+  td.wrapc{overflow:hidden;text-overflow:ellipsis}
+  /* Model and note columns: two thirds of their natural width; long model names wrap. */
+  #market .tablewrap>table>tbody>tr>td:nth-child(2),#results .tablewrap>table>tbody>tr>td:is(:nth-child(3),:nth-child(8)),#pool .tablewrap>table>tbody>tr>td:is(:nth-child(3),:nth-child(8)){white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  #market .tablewrap>table>*>tr>:nth-child(2){width:160px;min-width:160px;max-width:160px}
+  #results .tablewrap>table>*>tr>:nth-child(3){width:157px;min-width:157px;max-width:157px}
+  #results .tablewrap>table>*>tr>:nth-child(8){width:211px;min-width:211px;max-width:211px}
+  #pool .tablewrap>table>*>tr>:nth-child(3){width:189px;min-width:189px;max-width:189px}
+  #pool .tablewrap>table>*>tr>:nth-child(8){width:335px;min-width:335px;max-width:335px}
+  #results .tablewrap>table>*>tr>:nth-child(16), #pool .tablewrap>table>*>tr>:nth-child(16){width:173px;min-width:173px;max-width:173px}
   .m-plus{color:var(--plus);font-weight:700}
   .m-minus{color:var(--minus);font-weight:650}
   td.mcell{font-size:14px}
@@ -131,7 +139,7 @@
   .linkbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
   .linkbtn:hover{border-color:var(--accent);color:var(--accent)}
   .linkbtn[aria-expanded=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-  @media (max-width:700px){h1{font-size:21px}header.top{grid-template-columns:1fr}.topr{justify-content:flex-start}.route{grid-template-columns:1fr}.route .edit{grid-column:1;grid-row:auto;justify-self:start}.filters .count{margin-left:0;width:100%}}
+  @media (max-width:700px){h1{font-size:21px}#market .tablewrap>table>*>tr>:nth-child(2){width:141px;min-width:141px;max-width:141px}header.top{grid-template-columns:1fr}.topr{justify-content:flex-start}.route{grid-template-columns:1fr}.route .edit{grid-column:1;grid-row:auto;justify-self:start}.filters .count{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -536,6 +544,7 @@
   const net = e => e / (1 + P.vat) * (1 - (trimOn ? (P.trim || 0) : 0)) - P.nego;
   const marginOf = r => (r.kr?.krw && r.de?.eur) ? Math.round((net(r.de.eur) - landedOf(r.kr)) / 100) * 100 : null;
   const carName = c => [c.make, c.model, c.trim].filter(Boolean).join(" ");
+  const keepNo = s => s && s.replace(/ (?=\d)/g, "\u00a0"); // display only: "S 450" never breaks across lines
   const day = iso => (iso || "").slice(0, 10);
   const safeUrl = u => (typeof u === "string" && u.startsWith("https://")) ? u : null;
   const signEur = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + "€" + fmt(Math.abs(v));
@@ -598,9 +607,9 @@
       if (en > 1) deTd.append(" ", tag(en, "repeatDeTitle", dek));
       const tr = el("tr", {}, [
         el("td", { text: day(r.createdAt) }), el("td", { class: "mcell " + mcls(margin), text: signEur(margin) }),
-        el("td", { class: "grp", text: carName(k) }), el("td", { class: "num", text: k.year ?? "" }), el("td", { class: "num", text: fmt(k.km) }),
+        el("td", { class: "grp", text: keepNo(carName(k)) }), el("td", { class: "num", text: k.year ?? "" }), el("td", { class: "num", text: fmt(k.km) }),
         el("td", { class: "num", text: "₩" + krw(k.krw) }), el("td", { class: "num", text: eur(landedOf(k)) }),
-        el("td", { class: "grp", text: carName(d) }), el("td", { class: "num", text: d.year ?? "" }), el("td", { class: "num", text: fmt(d.km) }),
+        el("td", { class: "grp", text: keepNo(carName(d)) }), el("td", { class: "num", text: d.year ?? "" }), el("td", { class: "num", text: fmt(d.km) }),
         el("td", { class: "num", text: eur(d.eur) }), el("td", { class: "num", text: eur(net(d.eur)) }),
         src, deTd, rTd, el("td", { class: "wrapc", text: memoText(r.memo), title: memoText(r.memo) })
       ]);
@@ -645,8 +654,8 @@
       const note = joinC([tb(l.body), tf(l.fuel), l.title]);
       const tr = el("tr", {}, [
         td("", day(l.createdAt)), td("mcell num", ""),
-        td("grp", krName), td("num", k?.year), td("num", fmt(k?.km)), td("num", k?.krw ? "₩" + krw(k.krw) : ""), td("num", k?.krw ? eur(landedOf(k)) : ""),
-        td("grp", deName), td("num", d?.year), td("num", fmt(d?.km)), td("num", eur(d?.eur)), td("num", d?.eur ? eur(net(d.eur)) : ""),
+        td("grp", keepNo(krName)), td("num", k?.year), td("num", fmt(k?.km)), td("num", k?.krw ? "₩" + krw(k.krw) : ""), td("num", k?.krw ? eur(landedOf(k)) : ""),
+        td("grp", keepNo(deName)), td("num", d?.year), td("num", fmt(d?.km)), td("num", eur(d?.eur)), td("num", d?.eur ? eur(net(d.eur)) : ""),
         src, el("td", { class: "seller", text: d?.seller || "–", title: d ? joinC([d.seller, d.location]) : "" }),
         el("td", {}, [d ? ratingBadge(d.rating) : "–"]), el("td", { class: "wrapc", text: note, title: note })
       ]);
@@ -972,7 +981,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
       const src = x.real.length ? el("span", { class: "badge real", text: t("realN", { n: x.real.length }), title: t("realTitle", { best: signEur(x.actual) }) }) : el("span", { class: "badge", text: t("estimate") });
       tbody.append(el("tr", {}, [
         el("td", {}, [star]),
-        el("td", { text: x.name }), el("td", { class: "num", text: x.year ?? "" }), el("td", { text: tf(x.fuel) }),
+        el("td", { text: keepNo(x.name) }), el("td", { class: "num", text: x.year ?? "" }), el("td", { text: tf(x.fuel) }),
         el("td", { class: "grp mcell " + mcls(x.margin), text: signEur(x.margin) }), el("td", {}, [src]),
         el("td", { class: "num", text: eur(x.landed) }), el("td", { class: "num", text: eur(x.net) }),
         el("td", { class: "num", text: x.count || "–" }), el("td", { class: "num", text: x.comps ?? "–" }),
