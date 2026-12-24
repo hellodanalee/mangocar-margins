@@ -502,7 +502,11 @@
   const signEur = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + "€" + fmt(Math.abs(v));
   const mcls = v => "num " + (v > 0 ? "m-plus" : v < 0 ? "m-minus" : "");
   const joinC = arr => arr.filter(Boolean).join(", ");
-  const srcLabel = s => !s ? "" : s === "엔카 스크린샷" ? t("screenshotSrc") : s.replace(/^망고카 /, t("mangoName") + " ");
+  const srcLabel = s => {
+    if (!s) return ""; if (s === "엔카 스크린샷") return t("screenshotSrc");
+    const m = /^망고카 (\d+)/.exec(s);
+    return m ? t("mangoName") + " " + m[1].slice(-4) : s;
+  };
   const memoText = m => (typeof m === "string" && m.startsWith("@")) ? t("memo_" + m.slice(1)) : (m || "");
 
   // ---------- tabs ----------
@@ -544,7 +548,7 @@
       const src = el("td");
       const u = safeUrl(k.link);
       const srcText = srcLabel(k.source) || k.seller || "";
-      if (u) src.append(el("a", { href: u, target: "_blank", rel: "noopener", text: srcText || t("link") })); else src.textContent = srcText;
+      if (u) src.append(el("a", { href: u, target: "_blank", rel: "noopener", text: srcText || t("link"), title: k.source || "" })); else src.textContent = srcText;
       if (dn > 1) src.append(" ", tag(dn, "repeatKrTitle", krk));
       const deTxt = joinC([d.seller, d.location, d.rating]); const deTd = el("td", { class: "wrapc", text: deTxt, title: deTxt });
       if (en > 1) deTd.append(" ", tag(en, "repeatDeTitle", dek));
@@ -923,7 +927,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
         const k = r.kr || {}, d = r.de || {}, m = marginOf(r);
         const src = el("td"); const u = safeUrl(k.link);
         const srcText = srcLabel(k.source);
-        if (u) src.append(el("a", { href: u, target: "_blank", rel: "noopener", text: srcText || t("link") })); else src.textContent = srcText;
+        if (u) src.append(el("a", { href: u, target: "_blank", rel: "noopener", text: srcText || t("link"), title: k.source || "" })); else src.textContent = srcText;
         return el("tr", {}, [el("td", { class: mcls(m), text: signEur(m) }), el("td", { class: "num", text: fmt(k.km) }), el("td", { class: "num", text: "₩" + krw(k.krw) }), el("td", { class: "num", text: eur(landed(k.krw)) }),
           el("td", { class: "num", text: fmt(d.km) }), el("td", { class: "num", text: eur(d.eur) }), el("td", { class: "num", text: eur(net(d.eur)) }), src, el("td", { text: joinC([d.seller, d.location]) })]);
       });
