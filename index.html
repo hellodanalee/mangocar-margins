@@ -98,6 +98,10 @@
   .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:4px}
   .del:hover{color:var(--plus);background:var(--plus-soft)}
   td.seller{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+  #results td.seller{max-width:210px}
+  td.seller .who{display:flex;align-items:center;gap:6px}
+  td.seller .who>span{overflow:hidden;text-overflow:ellipsis}
+  td.seller .who>.dup{flex:none}
   .rate{display:inline-block;padding:1px 8px;border-radius:9px;font-size:11px;font-weight:650;white-space:nowrap}
   .rate.r5{background:light-dark(#d6f0dd,#16402a);color:light-dark(#0d6b2e,#7fe0a0)}
   .rate.r4{background:light-dark(#e6f5e9,#1b3524);color:light-dark(#2f7d46,#9bd8ae)}
@@ -617,9 +621,11 @@
       const srcText = srcLabel(k.source) || k.seller || "";
       if (u) src.append(el("a", { href: u, target: "_blank", rel: "noopener", text: srcText || t("link"), title: k.source || "" })); else src.textContent = srcText;
       if (dn > 1) src.append(" ", tag(dn, "repeatKrTitle", krk));
-      const deTd = el("td", { class: "seller", text: d.seller || "–", title: joinC([d.seller, d.location]) });
+      // The name shortens, the repeat tag never does.
+      const who = el("div", { class: "who" }, [el("span", { text: d.seller || "–" })]);
+      const deTd = el("td", { class: "seller", title: joinC([d.seller, d.location]) }, [who]);
       const rTd = el("td", {}, [ratingBadge(d.rating)]);
-      if (en > 1) deTd.append(" ", tag(en, "repeatDeTitle", dek));
+      if (en > 1) who.append(tag(en, "repeatDeTitle", dek));
       const tr = el("tr", {}, [
         el("td", { text: day(r.createdAt) }), el("td", { class: "mcell " + mcls(margin), text: signEur(margin) }),
         carCell(k), el("td", { class: "num", text: k.year ?? "" }), el("td", { class: "num", text: fmt(k.km) }),
