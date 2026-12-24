@@ -552,9 +552,10 @@
     s = s.split(/[\s/|*,+]+/).filter(w => !EQUIPMENT.test(w)).join(" ");
     return s.trim().replace(/^s\b/, "S");
   };
+  const shortMake = s => String(s || "").replace(/^Mercedes-Benz\b/, "Mercedes"); // display only
   const carCell = c => {
     const td = el("td", { class: "grp" }); if (!c || !c.model) { td.textContent = "–"; return td; }
-    td.title = carName(c); td.append([c.make, c.model].filter(Boolean).join(" "));
+    td.title = carName(c); td.append(shortMake([c.make, c.model].filter(Boolean).join(" ")));
     const s = shortTrim(c); if (s) td.append(" ", el("span", { class: "trim", text: s }));
     return td;
   };
@@ -961,12 +962,12 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
     const makeSel = $("#mk-make");
     makeSel.textContent = "";
     makeSel.append(new Option(t("all"), ""));
-    [...new Set(all.map(x => x.make))].sort().forEach(m => makeSel.append(new Option(m, m)));
+    [...new Set(all.map(x => x.make))].sort().forEach(m => makeSel.append(new Option(shortMake(m), m)));
     makeSel.value = mk.make;
     const band = mk.band ? mk.band.split("-").map(v => v === "" ? null : +v) : null;
     const q = mk.q.toLowerCase().replace(/\s+/g, "");
     let rows = all.filter(x => (!mk.make || x.make === mk.make) && (!band || (x.net != null && x.net > band[0] && (band[1] == null || x.net <= band[1]))) &&
-      (!mk.actual || x.real.length) && (!mk.bm || bookmarks.has(bmKey(x))) && (!q || x.name.toLowerCase().replace(/\s+/g, "").includes(q)));
+      (!mk.actual || x.real.length) && (!mk.bm || bookmarks.has(bmKey(x))) && (!q || [x.name, shortMake(x.name)].some(s => s.toLowerCase().replace(/\s+/g, "").includes(q))));
     const dir = mk.dir === "asc" ? 1 : -1;
     rows.sort((a, b) => {
       let x = a[mk.key], y = b[mk.key];
@@ -994,7 +995,7 @@ Example: [{"make":"Mercedes-Benz","model":"S 500","trim":"4Matic L AMG Line","bo
       const src = x.real.length ? el("span", { class: "badge real", text: t("realN", { n: x.real.length }), title: t("realTitle", { best: signEur(x.actual) }) }) : el("span", { class: "badge", text: t("estimate") });
       tbody.append(el("tr", {}, [
         el("td", {}, [star]),
-        el("td", { text: x.name }), el("td", { class: "num", text: x.year ?? "" }), el("td", { text: tf(x.fuel) }),
+        el("td", { text: shortMake(x.name), title: x.name }), el("td", { class: "num", text: x.year ?? "" }), el("td", { text: tf(x.fuel) }),
         el("td", { class: "grp mcell " + mcls(x.margin), text: signEur(x.margin) }), el("td", {}, [src]),
         el("td", { class: "num", text: eur(x.landed) }), el("td", { class: "num", text: eur(x.net) }),
         el("td", { class: "num", text: x.count || "–" }), el("td", { class: "num", text: x.comps ?? "–" }),
